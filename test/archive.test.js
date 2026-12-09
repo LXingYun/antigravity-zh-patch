@@ -17,6 +17,7 @@ test('官方 ASAR 重打包：原文件保留，解包模块可读取，新头�
   assert.equal(result.headerSha256,hash(bytes.subarray(16,16+bytes.readUInt32LE(12))));
   assert.equal(JSON.parse(asar.extractFile(output,'package.json')).version,selectedAdapter.version);
   assert.ok(await exists(output+'.unpacked/node_modules/chrome-devtools-mcp/build/src/index.js'));
+  if(selectedAdapter.unpack)assert.ok(await exists(output+'.unpacked/'+selectedAdapter.unpack));
   assert.ok(asar.extractFile(output,'dist/preload.js').toString().includes('ag-zh:ready'));
  }finally{asar.uncacheAll();await fs.rm(dir,{recursive:true,force:true});}
 });

@@ -19,17 +19,32 @@ function localizeMenu(menu) {
   }
   return menu;
 }
-// Fixed id/label pairs observed in the 2.26.0 and 2.33.0 frontends. Positional IDs and
+// Fixed id/label pairs observed in the 2.26.0, 2.33.0, 2.35.2, 2.37.0, and 2.39.0 frontends. Positional IDs and
 // dynamic project/group/distribution names deliberately stay untouched.
 const copyMenuLabels = ['Conversation Name', 'Conversation ID', 'Workspace Name', 'Worktree Name', 'Project Name'];
 const splitMenuLabels = ['Split Right', 'Split Down', 'Replace with New', 'Remove from Split'];
+const forkMenuLabels = ['Fork in Current Workspace', 'Fork in Current Folder', 'Fork in Shared Workspace', 'Fork in New Git Worktree', 'Fork in New Workspace'];
 const contextLabels = {
   copy: 'Copy', cut: 'Cut', paste: 'Paste', 'select-all': 'Select All',
   'copy-selection': 'Copy', 'copy-link': 'Copy Link', 'add-folder': 'Open Folder',
+  'copy-message': 'Copy Message', 'undo-to-here': 'Undo to Here',
+  'copy-agent-message': 'Copy', 'reply-agent-message': 'Reply',
+  'feedback-good': 'Good Response', 'feedback-bad': 'Bad Response',
+  'copy-session-message': ['Copy', 'Copy text'], 'copy-message-link': 'Copy message link',
+  'quote-session-message': 'Quote in reply', 'reply-in-thread': ['Reply in Thread', 'Reply in thread'],
+  'copy-thread-link': ['Copy Link', 'Copy thread link'], 'open-conversation': 'Open conversation',
   'group-new': 'New Group', 'group-remove': 'Remove from Group', 'move-to-group': 'Move to Group',
-  rename: 'Rename', split: 'Split', share: 'Share', stop: 'Stop', archive: 'Archive',
+  'move-to-project': ['Move to Project', 'Move to Workspace'],
+  'project-new': ['New Project...', 'New Workspace...'],
+  'project-remove': ['Remove from Project', 'Remove from Workspace'],
+  rename: 'Rename', split: 'Split', share: 'Share', stop: 'Stop', archive: 'Archive', hide: 'Hide from Sidebar',
   delete: ['Delete', 'Delete Permanently'],
-  pin: ['Pin', 'Unpin'],
+  pin: ['Pin', 'Unpin', 'Pin This Conversation', 'Unpin This Conversation'],
+  'pin-workspace': ['Pin Entire Project', 'Unpin Project', 'Pin Entire Workspace', 'Unpin Workspace'],
+  'inbox-resolve': ['Return to Inbox', 'Resolve'],
+  'inbox-snooze': 'Snooze', 'inbox-unsnooze': 'Wake now',
+  'snooze-one_hour': 'In 1 hour', 'snooze-three_hours': 'In 3 hours',
+  'snooze-tomorrow': 'Tomorrow', 'snooze-next_week': 'Next week',
   'mark-read': ['Mark Read', 'Mark Unread'],
   restore: 'Restore',
   fork: 'Fork',
@@ -37,12 +52,23 @@ const contextLabels = {
   telemetry: 'Telemetry',
   'copy-0': copyMenuLabels, 'copy-1': copyMenuLabels, 'copy-2': copyMenuLabels, 'copy-3': copyMenuLabels,
   'split-0': splitMenuLabels, 'split-1': splitMenuLabels, 'split-2': splitMenuLabels, 'split-3': splitMenuLabels,
+  'fork-0': forkMenuLabels, 'fork-1': forkMenuLabels, 'fork-2': forkMenuLabels, 'fork-3': forkMenuLabels,
   'link-context-menu-open-in': 'Open In',
   'link-context-menu-open-settings': ['Settings', 'Link Settings'],
   'open-in-builtin-browser': ['Open in Built-in Browser', 'Built-in Browser', 'Built-in Browser (Default)'],
   'open-in-preview': ['Open in Side Panel', 'Side Panel', 'Side Panel (Default)'],
   'open-in-browser': ['Open in External Browser', 'External Browser', 'External Browser (Default)'],
-  'open-in-new-tab': ['Open in New Tab', 'New Tab', 'New Tab (Default)']
+  'open-in-new-tab': ['Open in New Tab', 'New Tab', 'New Tab (Default)'],
+  'open-link-in-new-tab': 'Open Link in New Tab',
+  'open-link-in-external-browser': 'Open Link in External Browser',
+  'copy-link-address': 'Copy Link Address',
+  'open-image-in-new-tab': 'Open Image in New Tab',
+  'save-image': 'Save Image', 'save-video': 'Save Video',
+  'copy-image': 'Copy Image', 'copy-image-address': 'Copy Image Address',
+  'open-in-tab': 'Open in Tab',
+  comment: 'Comment', quote: 'Quote',
+  back: 'Back', forward: 'Forward', reload: 'Reload',
+  'open-in-external-browser': 'Open in External Browser'
 };
 function translateContextItem(item) {
   const label = item.label ?? '';

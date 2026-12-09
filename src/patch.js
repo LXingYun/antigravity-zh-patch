@@ -27,7 +27,10 @@ export function patchModule(name, source, adapterOverride=adapter, options={}) {
   const t = text => `require('./ag-zh-native').translate(${text})`;
   const replace = (node, text) => { out.overwrite(node.start,node.end,text); changes++; };
   const raw = node => code.slice(node.start,node.end);
-  const hasSharedAdditionalArgs = name === 'utils' && code.includes('const additionalArguments = options?.additionalArguments ?? [];');
+  const hasSharedAdditionalArgs = name === 'utils' && (
+    code.includes('const additionalArguments = options?.additionalArguments ?? [];') ||
+    code.includes('const additionalArguments = [\n        ...(options?.additionalArguments ?? []),')
+  );
   walk(ast, n => {
     if(adapter.platform==='win32'&&name==='ipcHandlers'&&n.type==='LogicalExpression'&&raw(n)==="item.label ?? ''")
       replace(n,"require('./ag-zh-native').translateContextItem(item)");
@@ -38,13 +41,15 @@ export function patchModule(name, source, adapterOverride=adapter, options={}) {
         replace(n, '(item.__agZhSourceLabel || item.label) === submenuLabel');
       if (n.type === 'BinaryExpression' && raw(n) === "item.label === 'View'")
         replace(n, "(item.__agZhSourceLabel || item.label) === 'View'");
+      if (n.type === 'BinaryExpression' && raw(n) === "item.label === 'Edit'")
+        replace(n, "(item.__agZhSourceLabel || item.label) === 'Edit'");
       if (n.type === 'CallExpression' && raw(n.callee) === 'electron_1.Menu.setApplicationMenu')
         replace(n, `(require('./ag-zh-native').localizeMenu(menu), ${raw(n)})`);
     }
     if (name === 'updater' && n.type === 'ExpressionStatement' && raw(n) === 'item.label = step;')
       replace(n, `item.__agZhSourceLabel = step; item.label = ${t('step')};`);
-    if (name === 'tray' && n.type === 'CallExpression' && raw(n.callee) === 'tray.setContextMenu')
-      replace(n, `(require('./ag-zh-native').localizeMenu(contextMenu), ${raw(n)})`);
+    if (name === 'tray' && n.type === 'CallExpression' && raw(n.callee) === 'tray.setContextMenu' && n.arguments.length === 1)
+      replace(n, `(require('./ag-zh-native').localizeMenu(${raw(n.arguments[0])}), ${raw(n)})`);
     if (name === 'main') {
       if (n.type === 'CallExpression' && raw(n.callee) === 'electron_1.app.dock.setMenu')
         replace(n, `electron_1.app.dock.setMenu(require('./ag-zh-native').localizeMenu(dockMenu))`);
@@ -57,8 +62,12 @@ export function patchModule(name, source, adapterOverride=adapter, options={}) {
     }
     if (name === 'utils') {
       if (hasSharedAdditionalArgs) {
-        if (n.type === 'VariableDeclarator' && n.id?.name === 'additionalArguments' && raw(n.init) === 'options?.additionalArguments ?? []')
-          replace(n.init, "[...(options?.additionalArguments ?? []), ...(URL.canParse(url) ? ['--ag-zh-origin=' + new URL(url).origin] : [])]");
+        if (n.type === 'VariableDeclarator' && n.id?.name === 'additionalArguments') {
+          if (raw(n.init) === 'options?.additionalArguments ?? []')
+            replace(n.init, "[...(options?.additionalArguments ?? []), ...(URL.canParse(url) ? ['--ag-zh-origin=' + new URL(url).origin] : [])]");
+          else if (n.init?.type === 'ArrayExpression' && raw(n.init).includes('...(options?.additionalArguments ?? [])'))
+            replace(n.init, `[...${raw(n.init)}, ...(URL.canParse(url) ? ['--ag-zh-origin=' + new URL(url).origin] : [])]`);
+        }
       } else if (n.type === 'Property' && n.key.name === 'webPreferences') {
         if(n.value.properties.some(p=>p.key.name==='additionalArguments')) throw Error('新增启动参数结构冲突');
         if(code.slice(n.value.properties.at(-1).end,n.value.end-1).trim() !== ',') throw Error('窗口属性分隔符不匹配');
@@ -111,7 +120,7 @@ export async function buildArchive(original, destination, scratch, adapterOverri
   }
   fs.copyFileSync(path.join(root,'src/native.cjs'),path.join(scratch,'dist/ag-zh-native.js'));
   fs.copyFileSync(path.join(root,'data/zh-CN.json'),path.join(scratch,'dist/ag-zh-dictionary.json'));
-  await asar.createPackageWithOptions(scratch.replaceAll('\\','/'),destination,{unpackDir:path.join('node_modules','chrome-devtools-mcp')});
+  await asar.createPackageWithOptions(scratch.replaceAll('\\','/'),destination,{unpackDir:path.join('node_modules','chrome-devtools-mcp'),...(adapter.unpack?{unpack:adapter.unpack}:{})});
   // asar 4.3.1 omits executable flags when packing on Windows. Preserve the
   // original archive's metadata with that same pinned package's Pickle encoder.
   if(process.platform==='win32') {

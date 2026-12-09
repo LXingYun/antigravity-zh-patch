@@ -621,7 +621,7 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
     'Dismiss matching open threads','Dismiss routing error','Start a new thread','Start a new thread…','Start thread',
     'Bookmark thread','Remove bookmark','Dismiss attachment error','Search settings...',
     'Open side-by-side view','Close split view and go to forked conversation',
-    'Show fewer linked artifacts','Fold linked items','Type a message or attach a file to send']);
+    'Show fewer linked artifacts','Fold linked items','Type a message or attach a file to send','Group Actions']);
   const historyText = new Set(['This page is going away soon','Search conversations with',
     'in the top left.','View archived in the sidebar','menu)']);
   const emptyConversations = new Set(['No conversations yet','No conversations found',

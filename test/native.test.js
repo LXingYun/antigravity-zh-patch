@@ -66,6 +66,23 @@ test('WSL 用户命名与原生右键菜单未知标签保持原样，固定命�
  assert.equal(native.translateContextItem({id:'move-down',label:'Move Down'}),'下移');
  assert.equal(native.translateContextItem({id:'reply-agent-message',label:'Reply'}),'回复');
  assert.equal(native.translateContextItem({id:'move-up',label:'Settings'}),'Settings');
+ assert.equal(native.translateContextItem({id:'reveal',label:'Reveal in Finder'}),'在访达中显示');
+ assert.equal(native.translateContextItem({id:'reveal',label:'Show in File Explorer'}),'在文件资源管理器中显示');
+ assert.equal(native.translateContextItem({id:'reveal',label:'Settings'}),'Settings');
+ assert.equal(native.translateContextItem({id:'settings',label:'Project Settings'}),'项目设置');
+ assert.equal(native.translateContextItem({id:'settings',label:'Workspace Settings'}),'工作区设置');
+ assert.equal(native.translateContextItem({id:'settings',label:'Settings'}),'Settings');
+ assert.equal(native.translateContextItem({id:'pin',label:'Pin Project'}),'置顶项目');
+ assert.equal(native.translateContextItem({id:'copy',label:'Copy Project Name'}),'复制项目名称');
+ assert.equal(native.translateContextItem({id:'rename',label:'Rename Group'}),'重命名分组');
+ assert.equal(native.translateContextItem({id:'archive',label:'Archive Project'}),'归档项目');
+ assert.equal(native.translateContextItem({id:'delete',label:'Delete Group'}),'删除分组');
+ assert.equal(native.translateContextItem({id:'sort-label',label:'Sort By'}),'排序方式');
+ assert.equal(native.translateContextItem({id:'sort-last_updated',label:'Last Updated'}),'最近更新');
+ assert.equal(native.translateContextItem({id:'sort-custom',label:'Manual Order'}),'手动排序');
+ assert.equal(native.translateContextItem({id:'edit',label:'Edit Shortcut'}),'编辑快捷键');
+ assert.equal(native.translateContextItem({id:'reset',label:'Reset to Default'}),'恢复默认值');
+ assert.equal(native.translateContextItem({id:'edit',label:'Settings'}),'Settings');
 });
 
 test('真实原生右键菜单构建保留命令 ID、回调与快捷键',{skip:!original||!(selectedAdapter.platform==='win32'||selectedAdapter.contextMenu)},()=>{
@@ -266,7 +283,7 @@ test('本地主窗口保留启动参数，SSH 会话和背景视图保持隔离'
     const isSsh = args.includes('--agy-backend=ssh');
     const remote = options.partition || isSsh;
     const expected = [...args];
-    if (customControls) expected.push('--agy-custom-window-controls=1');
+    if (customControls && process.platform !== 'darwin') expected.push('--agy-custom-window-controls=1');
     if (hasMcpAppViews && !isSsh) expected.push('--agy-mcp-app-views=1');
     if (!remote) expected.push('--ag-zh-origin='+origin);
     if (threeLayer) expected.push('--agy-wcv-three-layer-stack=1');

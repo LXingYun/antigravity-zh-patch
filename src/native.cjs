@@ -25,7 +25,7 @@ const copyMenuLabels = ['Conversation Name', 'Conversation ID', 'Workspace Name'
 const splitMenuLabels = ['Split Right', 'Split Down', 'Replace with New', 'Remove from Split'];
 const forkMenuLabels = ['Fork in Current Workspace', 'Fork in Current Folder', 'Fork in Shared Workspace', 'Fork in New Git Worktree', 'Fork in New Workspace'];
 const contextLabels = {
-  copy: 'Copy', cut: 'Cut', paste: 'Paste', 'select-all': 'Select All',
+  copy: ['Copy', 'Copy Project Name', 'Copy Workspace Name'], cut: 'Cut', paste: 'Paste', 'select-all': 'Select All',
   'copy-selection': 'Copy', 'copy-link': 'Copy Link', 'add-folder': 'Open Folder',
   'copy-message': 'Copy Message', 'undo-to-here': 'Undo to Here',
   'copy-agent-message': 'Copy', 'reply-agent-message': 'Reply',
@@ -38,10 +38,16 @@ const contextLabels = {
   'project-new': ['New Project...', 'New Workspace...'],
   'project-remove': ['Remove from Project', 'Remove from Workspace'],
   'move-up': 'Move Up', 'move-down': 'Move Down',
-  rename: 'Rename', split: 'Split', share: 'Share', stop: 'Stop', archive: 'Archive',
+  rename: ['Rename', 'Rename Group'], split: 'Split', share: 'Share', stop: 'Stop',
+  archive: ['Archive', 'Archive Project', 'Archive Workspace'],
+  settings: ['Project Settings', 'Workspace Settings'],
+  reveal: ['Reveal in Finder', 'Show in File Explorer', 'Show in File Manager'],
+  'sort-label': 'Sort By', 'sort-last_updated': 'Last Updated', 'sort-last_user_prompt': 'Last Prompt',
+  'sort-custom': ['Manual Order', 'Custom Order'],
+  edit: 'Edit Shortcut', add: 'Add Shortcut', remove: 'Remove Shortcut', reset: 'Reset to Default',
   hide: ['Hide', 'Hide from Sidebar'],
-  delete: ['Delete', 'Delete Permanently'],
-  pin: ['Pin', 'Unpin', 'Pin This Conversation', 'Unpin This Conversation'],
+  delete: ['Delete', 'Delete Permanently', 'Delete Group', 'Delete Project', 'Delete Workspace'],
+  pin: ['Pin', 'Unpin', 'Pin This Conversation', 'Unpin This Conversation', 'Pin Project', 'Unpin Project', 'Pin Workspace', 'Unpin Workspace'],
   'pin-workspace': ['Pin Entire Project', 'Unpin Project', 'Pin Entire Workspace', 'Unpin Workspace'],
   'inbox-resolve': ['Return to Inbox', 'Resolve'],
   'inbox-snooze': 'Snooze', 'inbox-unsnooze': 'Wake now',

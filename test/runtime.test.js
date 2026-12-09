@@ -1321,3 +1321,33 @@ test('2.39.0 团队智能体弹窗、会话状态组、附件、话题动态流�
   assert.equal(f.state.errors,0);
  }finally{f.close();}
 });
+
+test('2.39.0 macOS 菜单项、分组操作与系统权限文案翻译且保护用户内容',async()=>{
+ const f=await fixture(`<div role="menu">
+  <div role="menuitem" id="menu-sr">Screen Recording</div>
+  <div role="menuitem" id="menu-finder">Reveal in Finder</div>
+  <div role="menuitem" id="menu-sort">Sort By</div>
+  <div role="menuitem" id="menu-rename-group">Rename Group</div>
+  <div role="menuitem" id="menu-delete-group">Delete Group</div>
+  <div role="menuitem" id="menu-archive-proj">Archive Project</div>
+ </div>
+ <button id="group-btn" aria-label="Group Actions"></button>
+ <div role="alert" id="mic-mac">Microphone off in System Settings > Privacy & Security > Microphone.</div>
+ <div class="settings-modal-container">
+  <span id="mac-perm-pane">Device Control and Data Access</span>
+  <div data-testid="settings-nav-item-MyProject"><span>Screen Recording</span></div>
+ </div>`);
+ try {
+  assert.equal(f.doc.querySelector('#menu-sr').textContent,'屏幕录制');
+  assert.equal(f.doc.querySelector('#menu-finder').textContent,'在访达中显示');
+  assert.equal(f.doc.querySelector('#menu-sort').textContent,'排序方式');
+  assert.equal(f.doc.querySelector('#menu-rename-group').textContent,'重命名分组');
+  assert.equal(f.doc.querySelector('#menu-delete-group').textContent,'删除分组');
+  assert.equal(f.doc.querySelector('#menu-archive-proj').textContent,'归档项目');
+  assert.equal(f.doc.querySelector('#group-btn').getAttribute('aria-label'),'分组操作');
+  assert.equal(f.doc.querySelector('#mic-mac').textContent,'麦克风在“系统设置 > 隐私与安全性 > 麦克风”中处于关闭状态。');
+  assert.equal(f.doc.querySelector('#mac-perm-pane').textContent,'设备控制与数据访问');
+  assert.equal(f.doc.querySelector('[data-testid="settings-nav-item-MyProject"] span').textContent,'Screen Recording');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});

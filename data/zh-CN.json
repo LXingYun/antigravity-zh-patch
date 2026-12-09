@@ -2771,5 +2771,19 @@
   "Message queued. Sends after background work finishes. Actions available: Send Now, Edit, Delete.": "消息已排队，将在后台工作完成后发送。可用操作：立即发送、编辑、删除。",
   "Model unavailable, retrying": "模型暂时不可用，正在重试",
   "A few things to know.": "使用前须知。",
-  "Finish signing in in your browser.": "请在浏览器中完成登录。"
+  "Finish signing in in your browser.": "请在浏览器中完成登录。",
+  "Reveal in Finder": "在访达中显示",
+  "Show in File Explorer": "在文件资源管理器中显示",
+  "Show in File Manager": "在文件管理器中显示",
+  "Rename Group": "重命名分组",
+  "Delete Group": "删除分组",
+  "Archive Project": "归档项目",
+  "Archive Workspace": "归档工作区",
+  "Sort By": "排序方式",
+  "Group Actions": "分组操作",
+  "Screen Recording": "屏幕录制",
+  "Device Control and Data Access": "设备控制与数据访问",
+  "Microphone blocked. Allow in System Settings.": "麦克风已被阻止。请在系统设置中允许访问。",
+  "Microphone off in System Settings > Privacy & Security > Microphone.": "麦克风在“系统设置 > 隐私与安全性 > 麦克风”中处于关闭状态。",
+  "Microphone access is blocked by your operating system. Grant microphone permission in System Settings and try again.": "操作系统阻止了麦克风访问。请在系统设置中授予麦克风权限后重试。"
 }

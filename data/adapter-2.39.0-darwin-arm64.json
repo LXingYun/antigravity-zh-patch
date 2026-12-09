@@ -1,0 +1,37 @@
+{
+  "version": "2.39.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "bundleId": "com.google.antigravity",
+  "teamId": "EQHXZ8M8AV",
+  "unpack": "icon.ico",
+  "asarSha256": "5648860bfb7c4ed5fca02c94a1f5bc3b373efd906c9b91f11eeab5b605610677",
+  "serverSha256": "7476206a145f1b9f18c5430a629ecec433f56b0f1bf31aee08ceba041bdb7397",
+  "modules": {
+    "dist/preload.js": "6edfb708539bc6fcf06ac5547b4639fde69a34cd4685bb84e1ff754b7e307774",
+    "dist/menu.js": "724dc8d6363560785a779a32d1347422fb141b1c06f9af9ed7cbe5e97370af4d",
+    "dist/tray.js": "24454b511684dc98e141c2ad47ce843515dde13c902eb60b438d0f598ee19c4e",
+    "dist/updater.js": "6f8dbba51f45894e06903f9a030ff6c292df6563573750fc1f777bed4238a429",
+    "dist/utils.js": "91d76c78d42efe3d35e6e4597086ea6bbc2a164e72139514c19ef2b0a068fd3f",
+    "dist/main.js": "c0b6d617955c0c8d82649f5beb64b28f9fbed77ceae4cf82a85774bc30a752b1",
+    "dist/ipcHandlers.js": "f83c6ea1269f91eb33e6ee14e68bc7f215c69faf680756ce61d46458da3ab7f5"
+  },
+  "contextMenu": true,
+  "fuses": {
+    "version": 1,
+    "count": 9,
+    "values": "101100011"
+  },
+  "source": {
+    "kind": "locally-installed-official-app",
+    "signature": "Developer ID Application: Google LLC (EQHXZ8M8AV)",
+    "verifiedAt": "2026-12-09"
+  },
+  "hubViews": true,
+  "hubWindowArguments": true,
+  "expectedChanges": {
+    "menu": 6,
+    "tray": 4,
+    "ipcHandlers": 6
+  }
+}

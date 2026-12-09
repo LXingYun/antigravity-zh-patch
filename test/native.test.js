@@ -23,8 +23,44 @@ test('WSL 用户命名与原生右键菜单未知标签保持原样，固定命�
  assert.equal(native.translateContextItem({id:'cmi-0',label:'Settings'}),'Settings');
  assert.equal(native.translateContextItem({id:'pin',label:'Pin'}),'置顶');
  assert.equal(native.translateContextItem({id:'pin',label:'Unpin'}),'取消置顶');
+ assert.equal(native.translateContextItem({id:'pin',label:'Pin This Conversation'}),'置顶此对话');
+ assert.equal(native.translateContextItem({id:'pin-workspace',label:'Pin Entire Project'}),'置顶整个项目');
+ assert.equal(native.translateContextItem({id:'inbox-resolve',label:'Resolve'}),'标为已处理');
+ assert.equal(native.translateContextItem({id:'inbox-resolve',label:'Return to Inbox'}),'移回收件箱');
+ assert.equal(native.translateContextItem({id:'inbox-resolve',label:'Settings'}),'Settings');
  assert.equal(native.translateContextItem({id:'delete',label:'Delete Permanently'}),'永久删除');
  assert.equal(native.translateContextItem({id:'open-in-builtin-browser',label:'Open in Built-in Browser'}),'在内置浏览器中打开');
+ assert.equal(native.translateContextItem({id:'fork-0',label:'Fork in Current Folder'}),'在当前文件夹分叉');
+ assert.equal(native.translateContextItem({id:'fork-1',label:'Fork in New Git Worktree'}),'在新的 Git 工作树中分叉');
+ assert.equal(native.translateContextItem({id:'fork-2',label:'Fork in New Workspace'}),'在新工作区分叉');
+ assert.equal(native.translateContextItem({id:'fork-0',label:'Settings'}),'Settings');
+ assert.equal(native.translateContextItem({id:'hide',label:'Hide from Sidebar'}),'从侧栏隐藏');
+ assert.equal(native.translateContextItem({id:'hide',label:'Settings'}),'Settings');
+ assert.equal(native.translateContextItem({id:'copy-message',label:'Copy Message'}),'复制消息');
+ assert.equal(native.translateContextItem({id:'undo-to-here',label:'Undo to Here'}),'撤销到此处');
+ assert.equal(native.translateContextItem({id:'reply-agent-message',label:'Reply'}),'回复');
+ assert.equal(native.translateContextItem({id:'feedback-good',label:'Good Response'}),'回复不错');
+ assert.equal(native.translateContextItem({id:'reply-in-thread',label:'Reply in Thread'}),'在话题中回复');
+ assert.equal(native.translateContextItem({id:'reply-in-thread',label:'Reply in thread'}),'在话题中回复');
+ assert.equal(native.translateContextItem({id:'copy-thread-link',label:'Copy Link'}),'复制链接');
+ assert.equal(native.translateContextItem({id:'copy-thread-link',label:'Copy thread link'}),'复制话题链接');
+ assert.equal(native.translateContextItem({id:'copy-session-message',label:'Copy text'}),'复制文本');
+ assert.equal(native.translateContextItem({id:'copy-message-link',label:'Copy message link'}),'复制消息链接');
+ assert.equal(native.translateContextItem({id:'quote-session-message',label:'Quote in reply'}),'引用回复');
+ assert.equal(native.translateContextItem({id:'open-conversation',label:'Open conversation'}),'打开对话');
+ assert.equal(native.translateContextItem({id:'inbox-snooze',label:'Snooze'}),'稍后提醒');
+ assert.equal(native.translateContextItem({id:'inbox-unsnooze',label:'Wake now'}),'立即唤醒');
+ assert.equal(native.translateContextItem({id:'snooze-one_hour',label:'In 1 hour'}),'1 小时后');
+ assert.equal(native.translateContextItem({id:'snooze-tomorrow',label:'Tomorrow'}),'明天');
+ assert.equal(native.translateContextItem({id:'move-to-project',label:'Move to Project'}),'移至项目');
+ assert.equal(native.translateContextItem({id:'project-new',label:'New Workspace...'}),'新建工作区…');
+ assert.equal(native.translateContextItem({id:'project-remove',label:'Remove from Project'}),'从项目中移除');
+ assert.equal(native.translateContextItem({id:'project-123',label:'Settings'}),'Settings');
+ assert.equal(native.translateContextItem({id:'save-image',label:'Save Image'}),'保存图片');
+ assert.equal(native.translateContextItem({id:'open-image-in-new-tab',label:'Open Image in New Tab'}),'在新标签页中打开图片');
+ assert.equal(native.translateContextItem({id:'copy-image-address',label:'Copy Image Address'}),'复制图片地址');
+ assert.equal(native.translateContextItem({id:'save-image',label:'Settings'}),'Settings');
+ assert.equal(native.translateContextItem({id:'reload',label:'Reload'}),'重新加载');
  assert.equal(native.translateContextItem({id:'group-1',label:'Settings'}),'Settings');
  assert.equal(native.translateContextItem({id:'pin',label:'My Project'}),'My Project');
  assert.equal(native.translateContextItem({id:'move-down',label:'Move Down'}),'下移');
@@ -70,17 +106,19 @@ function load(n,mocks,append='') {
   vm.runInNewContext(patchModule(n,source(n),selectedAdapter)+append,context);return exports;
 }
 test('原生菜单翻译后，新建窗口、快捷键和更新动作仍正常',requiresOriginal,async()=>{
-  const file=new Menu(),appSub=new Menu(),help=new Menu();
+  const file=new Menu(),edit=new Menu([{role:'copy',label:'Copy',accelerator:'CmdOrCtrl+C'}]),appSub=new Menu(),help=new Menu();
   const view=new Menu([{role:'resetZoom',label:'Actual Size'},{role:'zoomIn',label:'Zoom In'},{role:'zoomOut',label:'Zoom Out'}]);
   const zoomActions=[];
   const hubZoom={resolveTargetHubWindow:w=>w,applyHubWindowZoom:async(w,action)=>zoomActions.push([w,action])};
-  const menu=new Menu([{label:'Antigravity',submenu:appSub},{label:'File',submenu:file},{label:'Help',submenu:help},{label:'View',submenu:view}]);
-  let opened=0,checked=0,restarted=0;
+  const menu=new Menu([{label:'Antigravity',submenu:appSub},{label:'File',submenu:file},{label:'Edit',submenu:edit},{label:'Help',submenu:help},{label:'View',submenu:view}]);
+  let opened=0,checked=0,restarted=0,copied=0;
   const updater={MenuUpdateStep:{CheckForUpdates:'Check for Updates'},updateActions:{'Check for Updates':()=>checked++,'Restart to Update':()=>restarted++}};
-  const electron={Menu:{getApplicationMenu:()=>menu,setApplicationMenu:()=>{}},MenuItem:class {constructor(options){Object.assign(this,options);}},shell:{openExternal:()=>{}}};
-  const module=load('menu',{'./hubZoom':hubZoom,'electron':electron,'./utils':{isMacOS:()=>true,createWindow:()=>opened++},'./updater':updater,'./wsl':{isWslAvailable:()=>false},'./debugConsole':{configureDebugConsoleMenu(){}},'./ag-zh-native':native});
+  const electron={Menu:{getApplicationMenu:()=>menu,setApplicationMenu:()=>{}},MenuItem:class {constructor(options){Object.assign(this,options);}},shell:{openExternal:()=>{}},webContents:{getFocusedWebContents:()=>({isDestroyed:()=>false,getType:()=>'window',copy:()=>copied++})}};
+  const module=load('menu',{'./hubZoom':hubZoom,'electron':electron,'./utils':{isMacOS:()=>true,createWindow:()=>opened++},'./updater':updater,'./wsl':{isWslAvailable:()=>false},'./debugConsole':{isDebugConsoleEnabled:()=>false,configureDebugConsoleMenu(){}},'./ag-zh-native':native});
   module.setupApplicationMenu('https://127.0.0.1:1');
   assert.equal(menu.items[1].label,'文件');assert.equal(file.items[0].label,'新建窗口');
+  assert.equal(menu.items[2].label,'编辑');assert.equal(edit.items[0].label,'复制');
+  if(edit.items[0].click){edit.items[0].click();assert.equal(copied,1);}
   assert.equal(view.items[0].label,'实际大小');
   assert.equal(file.items[0].accelerator,'CmdOrCtrl+Shift+N');file.items[0].click();assert.equal(opened,1);
   if (selectedAdapter.hubWindowArguments) {
@@ -105,13 +143,33 @@ test('原生菜单翻译后，新建窗口、快捷键和更新动作仍正常',
   u.testUpdateMenuState('Check for Updates');update.click(update);assert.equal(checked,2);
 });
 test('托盘计数重复变化，不丢失原有操作',requiresOriginal,()=>{
-  let current,clicked=0;
-  const electron={app:{getName:()=>'Antigravity'},nativeImage:{createFromPath:()=>({setTemplateImage(){}})},Tray:class{setToolTip(){}setContextMenu(menu){current=menu;}},Menu:{buildFromTemplate:items=>new Menu(items)}};
-  const t=load('tray',{'electron':electron,'./utils':{isMacOS:()=>true},'./ag-zh-native':native});
+  let current,clicked=0,stoppedAll=0,reviewed=0;
+  const electron={app:{getName:()=>'Antigravity'},nativeImage:{createFromPath:()=>({setTemplateImage(){}})},Tray:class{setToolTip(){}setContextMenu(menu){current=menu;}destroy(){}},Menu:{buildFromTemplate:items=>new Menu(items)}};
+  const t=load('tray',{'electron':electron,'./utils':{isMacOS:()=>true,getAppIconPath:()=>'icon.ico'},'./ag-zh-native':native});
   t.createTray([{id:'running-agents',label:'No agents running',enabled:false},{label:'Open Antigravity',click:()=>clicked++}]);
   assert.equal(current.items[0].label,'没有正在运行的智能体');
   for(const count of [1,2,0,3]){t.updateTrayAgentCount(count);assert.equal(current.items[0].label,count?`${count} 个智能体正在运行`:'没有正在运行的智能体');}
   current.items[1].click();assert.equal(clicked,1);
+  if(typeof t.setTrayComputerSection==='function') {
+    const stopAllLabel=typeof t.destroyTray==='function'?'Stop all desktop agents':'Stop all agents';
+    t.setTrayComputerSection([
+      {id:'computer-stop-all',label:stopAllLabel,click:()=>stoppedAll++},
+      {label:'Settings — Safari · Needs confirmation',enabled:false},
+      {label:'Review in Hub',click:()=>reviewed++},
+      {label:'Deny && Stop',click:()=>{}}
+    ]);
+    assert.equal(current.items[0].label,typeof t.destroyTray==='function'?'停止所有桌面智能体':'停止所有智能体');
+    assert.equal(current.items[1].label,'Settings — Safari · Needs confirmation');
+    assert.equal(current.items[2].label,'在主窗口中查看');
+    assert.equal(current.items[3].label,'拒绝并停止');
+    current.items[0].click();current.items[2].click();
+    assert.equal(stoppedAll,1);assert.equal(reviewed,1);
+  }
+  if(typeof t.destroyTray==='function') {
+    t.destroyTray();
+    t.createTray([{id:'running-agents',label:'No agents running',enabled:false},{label:'Open Antigravity',click:()=>clicked++}]);
+    assert.equal(current.items.find(i=>i.id==='running-agents').label,'3 个智能体正在运行');
+  }
 });
 test('未知资源被拒绝，预加载保留原 API 且只注入一次',requiresOriginal,()=>{
   for(const n of ['preload','menu','tray','updater','utils','main'])assert.throws(()=>patchModule(n,Buffer.from('changed')),/指纹/);
@@ -171,8 +229,12 @@ test('本地主窗口保留启动参数，SSH 会话和背景视图保持隔离'
     {builtInBrowser:false, additionalArguments:['--agy-backend=ssh']},
     {builtInBrowser:false, partition:'persist:example'}
   );
-  if (source('utils').includes('WCV_THREE_LAYER_STACK_ARG')) scenarios.push({builtInBrowser:true,threeLayer:true,additionalArguments:['--example-local']});
-  for (const {threeLayer, ...options} of scenarios) {
+  const utilsSrc = source('utils').toString('utf8');
+  const hasMcpAppViews = utilsSrc.includes('MCP_APP_VIEWS_ARG');
+  const hasCustomWindowControls = utilsSrc.includes('CUSTOM_WINDOW_CONTROLS_ARG');
+  if (utilsSrc.includes('WCV_THREE_LAYER_STACK_ARG')) scenarios.push({builtInBrowser:true,threeLayer:true,additionalArguments:['--example-local']});
+  if (hasCustomWindowControls) scenarios.push({builtInBrowser:true,customControls:true});
+  for (const {threeLayer, customControls, ...options} of scenarios) {
     const useViews = options.builtInBrowser;
     const captured = [];
     const stop = new Error('window preferences captured');
@@ -188,19 +250,25 @@ test('本地主窗口保留启动参数，SSH 会话和背景视图保持隔离'
     };
     const utils = load('utils', {
       electron, './computer/previewViewers':{}, './hubWindows':{},
-      './remote/windowBackends':{}, './nodeWrapper':{}, './constants':{WCV_THREE_LAYER_STACK_FLAG:'enable-wcv-three-layer-stack'}, './externalUrl':{}, './keybindings':{}, './loadingOverlay':{},
+      './remote/windowBackends':{}, './nodeWrapper':{}, './constants':{WCV_THREE_LAYER_STACK_FLAG:'enable-wcv-three-layer-stack',CUSTOM_WINDOW_CONTROLS_FLAG:'enable-custom-window-controls',CUSTOM_FLAG_OVERRIDES_STORAGE_KEY:'jetski.developer.customFlagOverrides'}, './externalUrl':{}, './keybindings':{}, './loadingOverlay':{},
+      './customWindowControls':{CUSTOM_WINDOW_CONTROLS_ARG:'--agy-custom-window-controls=1', isCustomWindowControlsEnabled:()=>Boolean(customControls), forwardMaximizedState(){}},
+      './mcpAppViews':{MCP_APP_VIEWS_ARG:'--agy-mcp-app-views=1', installMcpAppViewAttachPolicy(){}},
       './paths':{getSettingsPbPath:()=>'/unused', getAppStoragePath:()=>'/unused'},
       fs:{existsSync:()=>false}, './wsl':{getActiveWslDistro:()=>null},
       './debugConsole':{isDebugConsoleEnabled:()=>false},
       './windowState':{resolveInitialWindowState:()=>({width:800,height:600})}
     });
-    const storage = threeLayer ? {getItemsSync:()=>({'enable-wcv-three-layer-stack':true})} : undefined;
+    const storage = (threeLayer || customControls) ? {getItemsSync:()=>({'enable-wcv-three-layer-stack':Boolean(threeLayer),'enable-custom-window-controls':Boolean(customControls)})} : undefined;
     assert.throws(()=>utils.createWindow(origin+'/home?project=sample',storage,options), error=>error===stop);
     assert.equal(captured.length, useViews && !threeLayer ? 2 : 1);
     const hub = captured.at(-1);
     const args = options.additionalArguments || [];
-    const remote = options.partition || args.includes('--agy-backend=ssh');
-    const expected = remote ? [...args] : [...args,'--ag-zh-origin='+origin];
+    const isSsh = args.includes('--agy-backend=ssh');
+    const remote = options.partition || isSsh;
+    const expected = [...args];
+    if (customControls) expected.push('--agy-custom-window-controls=1');
+    if (hasMcpAppViews && !isSsh) expected.push('--agy-mcp-app-views=1');
+    if (!remote) expected.push('--ag-zh-origin='+origin);
     if (threeLayer) expected.push('--agy-wcv-three-layer-stack=1');
     assert.deepEqual(Array.from(hub.additionalArguments || []), expected);
     assert.equal(hub.partition, options.partition);

@@ -534,3 +534,790 @@ test('2.34 侧栏定制、筛选和序号快捷键翻译，插件名称与配置
   assert.equal(f.state.errors,0);
  }finally{f.close();}
 });
+
+test('2.35.2 设置句首大小写、听写语言与编排模型选择翻译，语言名与输入值受保护',async()=>{
+ const f=await fixture(`<div class="settings-modal-container">
+  <span id="s1">Enable sounds for agent</span><span id="s2">Custom context menus</span><span id="s3">Download location</span>
+  <span id="s4">Model selection</span><span id="s5">Default (Gemini Pro)</span><span id="s6">Plugin permissions</span>
+  <div data-testid="voice-settings-dictation-languages"><span>Dictation languages</span><button data-testid="dictation-languages-reset">Reset to auto</button>
+   <div data-testid="dictation-languages-pills" aria-label="Selected dictation languages"><div data-testid="dictation-languages-auto-pill"><span>Auto-detect (browser defaults)</span></div></div>
+   <input data-testid="dictation-languages-search-input" placeholder="Search languages to add (e.g. English, Spanish, 中文, yue)..." value="English"/>
+   <button data-testid="dictation-languages-toggle" aria-label="Toggle language list"></button></div>
+  <div data-testid="dictation-languages-popover" aria-label="Dictation language options">
+   <div role="listbox" aria-label="Available dictation languages"><div role="option"><span>English</span><span>#1 Primary</span></div><div role="option"><span>Chinese (Mandarin)</span><span>中文</span></div></div>
+   <button data-testid="dictation-languages-done">Done</button></div>
+  <div data-testid="plugin-permission-revoke-all-modal"><div>All 3 will be revoked. The plugin will ask before doing this again.</div><button data-testid="confirm-revoke-all">Revoke all</button></div>
+  <span data-testid="plugin-permission-name">Settings</span>
+  <div data-testid="plugin-permission-default-row">Settings: Delete</div>
+  <div data-testid="plugin-grant-card"><span>Settings can now edit</span></div>
+ </div>`);
+ try {
+  assert.deepEqual(['#s1','#s2','#s3','#s4','#s5','#s6'].map(s=>f.doc.querySelector(s).textContent),
+   ['启用智能体提示音','自定义右键菜单','下载位置','模型选择','默认（Gemini Pro）','插件权限']);
+  assert.equal(f.doc.querySelector('[data-testid="voice-settings-dictation-languages"] > span').textContent,'听写语言');
+  assert.equal(f.doc.querySelector('[data-testid="dictation-languages-reset"]').textContent,'恢复自动检测');
+  assert.equal(f.doc.querySelector('[data-testid="dictation-languages-auto-pill"]').textContent,'自动检测（浏览器默认）');
+  const search=f.doc.querySelector('[data-testid="dictation-languages-search-input"]');
+  assert.equal(search.getAttribute('placeholder'),'搜索要添加的语言（如 English、Spanish、中文、yue）…');assert.equal(search.value,'English');
+  assert.equal(f.doc.querySelector('[data-testid="dictation-languages-toggle"]').getAttribute('aria-label'),'展开或收起语言列表');
+  const options=[...f.doc.querySelectorAll('[role="option"]')];
+  assert.equal(options[0].textContent,'English#1 主要');assert.equal(options[1].textContent,'Chinese (Mandarin)中文');
+  assert.equal(f.doc.querySelector('[data-testid="dictation-languages-done"]').textContent,'完成');
+  assert.equal(f.doc.querySelector('[data-testid="plugin-permission-revoke-all-modal"] > div').textContent,'全部 3 项权限将被撤销。此后该插件再次执行相关操作前将先征求你的同意。');
+  assert.equal(f.doc.querySelector('[data-testid="confirm-revoke-all"]').textContent,'全部撤销');
+  assert.equal(f.doc.querySelector('[data-testid="plugin-permission-name"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="plugin-permission-default-row"]').textContent,'Settings: Delete');
+  assert.equal(f.doc.querySelector('[data-testid="plugin-grant-card"]').textContent,'Settings can now edit');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.35.2 侧栏收件箱菜单、应用菜单、窗口按钮翻译，智能体/WSL/文档/命令受硬保护',async()=>{
+ const f=await fixture(`<button data-testid="app-logo-menu-trigger" aria-label="Application Menu"></button>
+  <div data-testid="app-logo-menu"><span>Zoom In</span><span>Version 2.35.2</span><span>Check for Updates</span></div>
+  <div data-testid="custom-window-controls"><button data-testid="window-control-minimize" aria-label="Minimize" title="Minimize"></button><button data-testid="window-control-maximize" aria-label="Maximize" title="Maximize"></button><button data-testid="window-control-close" aria-label="Close" title="Close"></button></div>
+  <div data-testid="customize-sidebar-menu">
+   <button data-testid="customize-inbox-mode" aria-label="Inbox Mode">Inbox Mode</button>
+   <button data-testid="customize-fold-working" aria-label="Working Section">Working Section</button>
+   <div data-testid="customize-auto-resolve"><span>Auto-Resolve</span><span id="ar7">7 days</span><span id="ar3">3 days</span></div>
+   <div data-testid="filter-last-activity"><span>Last Activity</span><span id="la7">7 days</span></div>
+   <button data-testid="customize-filter-scheduled" aria-label="Show Automations">Show Automations</button>
+   <button data-testid="customize-filter-plugins" aria-label="Show Plugins">Show Plugins</button>
+  </div>
+  <button data-testid="conversation-resolve-button" aria-label="Resolve conversation"></button>
+  <span class="select-none text-muted-foreground" id="empty-inbox">All caught up</span>
+  <button data-testid="load-older-messages-button"><span>No messages in last 20 steps — load older</span></button>
+  <div data-testid="coordinator-hover-card"><div data-testid="coordinator-hover-card-title">Inbox Mode</div><p data-testid="coordinator-hover-card-description">Settings</p></div>
+  <div data-testid="sidebar-agent-hover-card"><div data-testid="sidebar-agent-hover-card-title">Auto-Resolve</div><p data-testid="sidebar-agent-hover-card-description">Working Section</p></div>
+  <div role="menu"><div data-testid="coordinators-show-item">Settings</div></div>
+  <span data-testid="sidebar-wsl-label">WSL: Settings</span>
+  <span data-testid="doc-row-title">Settings</span>
+  <span data-testid="running-group-title">Inbox</span>
+  <div data-testid="permission-title">Settings</div>
+  <div data-testid="permission-trigger-command">Close</div>
+  <div data-testid="agent-response"><span>Inbox Mode</span><button data-testid="app-logo-menu-trigger" aria-label="Application Menu"></button></div>`);
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="app-logo-menu-trigger"]').getAttribute('aria-label'),'应用菜单');
+  assert.deepEqual([...f.doc.querySelectorAll('[data-testid="app-logo-menu"] span')].map(e=>e.textContent),['放大','版本 2.35.2','检查更新']);
+  assert.deepEqual(['minimize','maximize','close'].map(k=>f.doc.querySelector(`[data-testid="window-control-${k}"]`).getAttribute('aria-label')),['最小化','最大化','关闭']);
+  assert.equal(f.doc.querySelector('[data-testid="customize-inbox-mode"]').textContent,'收件箱模式');
+  assert.equal(f.doc.querySelector('[data-testid="customize-fold-working"]').textContent,'进行中分组');
+  assert.equal(f.doc.querySelector('#ar7').textContent,'7 天');assert.equal(f.doc.querySelector('#ar3').textContent,'3 天');
+  assert.equal(f.doc.querySelector('#la7').textContent,'7 天内');
+  assert.equal(f.doc.querySelector('[data-testid="customize-filter-scheduled"]').textContent,'显示自动化');
+  assert.equal(f.doc.querySelector('[data-testid="customize-filter-plugins"]').textContent,'显示插件');
+  assert.equal(f.doc.querySelector('[data-testid="conversation-resolve-button"]').getAttribute('aria-label'),'将对话标为已处理');
+  assert.equal(f.doc.querySelector('#empty-inbox').textContent,'全部已处理');
+  assert.equal(f.doc.querySelector('[data-testid="load-older-messages-button"] span').textContent,'最近 20 步内无消息 — 加载更早消息');
+  for(const [sel,expected] of [
+   ['[data-testid="coordinator-hover-card-title"]','Inbox Mode'],
+   ['[data-testid="coordinator-hover-card-description"]','Settings'],
+   ['[data-testid="sidebar-agent-hover-card-title"]','Auto-Resolve'],
+   ['[data-testid="sidebar-agent-hover-card-description"]','Working Section'],
+   ['[data-testid="coordinators-show-item"]','Settings'],
+   ['[data-testid="sidebar-wsl-label"]','WSL: Settings'],
+   ['[data-testid="doc-row-title"]','Settings'],
+   ['[data-testid="running-group-title"]','Inbox'],
+   ['[data-testid="permission-title"]','Settings'],
+   ['[data-testid="permission-trigger-command"]','Close'],
+   ['[data-testid="agent-response"] span','Inbox Mode']
+  ]) assert.equal(f.doc.querySelector(sel).textContent,expected,sel);
+  assert.equal(f.doc.querySelector('[data-testid="agent-response"] button').getAttribute('aria-label'),'Application Menu');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.37.0 设置搜索与环境凭据翻译，密钥名、主机与项目名受保护',async()=>{
+ const f=await fixture(`<div class="settings-modal-container">
+  <button data-testid="settings-nav-item-Credentials"><span>Environment</span></button>
+  <input data-testid="settings-search-input" aria-label="Search settings" placeholder="Search settings" value="Voice"/>
+  <p data-testid="settings-search-empty">No settings match “voice-xyz”</p>
+  <ul role="listbox" data-testid="settings-search-results" aria-label="Settings search results">
+   <li role="option"><span>Network secrets</span><span>Environment › Network secrets</span></li>
+   <li role="option"><span>Voice</span><span>General › Voice</span></li>
+  </ul>
+  <div data-testid="credential-row-cred1">
+   <div><span id="cred-name">Settings</span><span data-testid="credential-auth-pill">Custom Header</span><span data-testid="credential-plugin-pill">Plugin: Settings</span><span data-testid="settings-row-badge">Global</span><span id="cred-desc">•••••••• · api.example.com · $Settings</span></div>
+   <div><button data-testid="credential-rotate-cred1" aria-label="Replace Settings">Replace</button><button data-testid="credential-delete-cred1" aria-label="Delete Settings">Delete</button></div>
+  </div>
+  <div data-testid="credential-modal">
+   <span id="cred-type">Type</span>
+   <button data-testid="credential-kind-select"><span>Network Secret</span></button>
+   <button data-testid="credential-scope-select"><span id="scope-global">Global (all projects)</span></button>
+   <button data-testid="credential-scope-select"><span id="scope-proj">Settings</span></button>
+   <div role="option" data-testid="credential-scope-option-__global__">Global (all projects)</div>
+   <div role="option" data-testid="credential-scope-option-proj1">Settings</div>
+   <div data-testid="credential-host-chips"><span>Settings</span></div>
+   <textarea data-testid="credential-secret-input" placeholder="Enter value (hidden after saving; multiline supported)">secret-val</textarea>
+   <button data-testid="credential-modal-save">Save Secret</button>
+  </div>
+  <div data-testid="delete-credential-modal"><div id="del-msg">Are you sure you want to delete <strong>Settings</strong>? Deleted secrets cannot be recovered.</div><button data-testid="credential-delete-confirm">Delete</button></div>
+ </div>`);
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="settings-nav-item-Credentials"]').textContent,'环境');
+  const search=f.doc.querySelector('[data-testid="settings-search-input"]');
+  assert.equal(search.getAttribute('placeholder'),'搜索设置');assert.equal(search.value,'Voice');
+  assert.equal(f.doc.querySelector('[data-testid="settings-search-empty"]').textContent,'没有匹配“voice-xyz”的设置');
+  assert.deepEqual([...f.doc.querySelectorAll('[data-testid="settings-search-results"] li')].map(e=>e.textContent),['网络密钥环境 › 网络密钥','语音常规 › 语音']);
+  assert.equal(f.doc.querySelector('#cred-name').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="credential-auth-pill"]').textContent,'自定义请求头');
+  assert.equal(f.doc.querySelector('[data-testid="credential-plugin-pill"]').textContent,'Plugin: Settings');
+  assert.equal(f.doc.querySelector('[data-testid="settings-row-badge"]').textContent,'全局');
+  assert.equal(f.doc.querySelector('#cred-desc').textContent,'•••••••• · api.example.com · $Settings');
+  assert.equal(f.doc.querySelector('[data-testid="credential-rotate-cred1"]').textContent,'替换');
+  assert.equal(f.doc.querySelector('[data-testid="credential-rotate-cred1"]').getAttribute('aria-label'),'Replace Settings');
+  assert.equal(f.doc.querySelector('[data-testid="credential-delete-cred1"]').textContent,'删除');
+  assert.equal(f.doc.querySelector('#cred-type').textContent,'类型');
+  assert.equal(f.doc.querySelector('#scope-global').textContent,'全局（所有项目）');
+  assert.equal(f.doc.querySelector('#scope-proj').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="credential-scope-option-__global__"]').textContent,'全局（所有项目）');
+  assert.equal(f.doc.querySelector('[data-testid="credential-scope-option-proj1"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="credential-host-chips"]').textContent,'Settings');
+  const secretInput=f.doc.querySelector('[data-testid="credential-secret-input"]');
+  assert.equal(secretInput.getAttribute('placeholder'),'输入值（保存后隐藏，支持多行）');assert.equal(secretInput.value,'secret-val');
+  assert.equal(f.doc.querySelector('[data-testid="credential-modal-save"]').textContent,'保存密钥');
+  assert.equal(f.doc.querySelector('[data-testid="delete-credential-modal"] strong').textContent,'Settings');
+  assert.ok(f.doc.querySelector('#del-msg').textContent.includes('确定要删除'));
+  assert.ok(f.doc.querySelector('#del-msg').textContent.includes('已删除的密钥无法恢复。'));
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.37.0 模型配额面板、套餐锁定提示与应用子菜单翻译，模型名称受保护',async()=>{
+ const f=await fixture(`<div data-testid="model-selector-panel">
+  <div data-testid="model-selector-plan-locked-group">
+   <div data-testid="model-selector-plan-locked-header">Not available on your plan</div>
+   <div data-testid="model-selector-plan-locked-item" data-model-label="Gemini 4 Neon"><span>Gemini 4 Neon</span><span>AI Pro</span></div>
+   <div data-testid="model-selector-upgrade-for-access"><span>Upgrade for access</span></div>
+  </div>
+  <div data-testid="model-selector-view-usage"><span>View Usage</span></div>
+ </div>
+ <div data-testid="model-quota-panel">
+  <span id="q-title">Usage</span>
+  <span id="q-model">Gemini 4 Neon</span>
+  <span id="q-pct">80% left</span>
+  <span id="q-lim">5h limit</span>
+  <span id="q-rst">Daily limit, resets in 3h 20m</span>
+  <span id="q-soon">Resets in &lt;1m</span>
+ </div>
+ <div data-testid="app-logo-menu-file-submenu"><span>New Conversation</span><span>Create Project</span></div>
+ <div data-testid="app-logo-menu-zoom-submenu"><span>Zoom In</span><span>Reset Zoom</span></div>`);
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="model-selector-plan-locked-header"]').textContent,'当前套餐不可用');
+  assert.equal(f.doc.querySelector('[data-testid="model-selector-plan-locked-item"] span').textContent,'Gemini 4 Neon');
+  assert.equal(f.doc.querySelector('[data-testid="model-selector-upgrade-for-access"]').textContent,'升级以获取访问权限');
+  assert.equal(f.doc.querySelector('[data-testid="model-selector-view-usage"]').textContent,'查看用量');
+  assert.equal(f.doc.querySelector('#q-title').textContent,'用量');
+  assert.equal(f.doc.querySelector('#q-model').textContent,'Gemini 4 Neon');
+  assert.equal(f.doc.querySelector('#q-pct').textContent,'剩余 80%');
+  assert.equal(f.doc.querySelector('#q-lim').textContent,'5 小时限额');
+  assert.equal(f.doc.querySelector('#q-rst').textContent,'每日限额，将在 3 小时 20 分钟 后重置');
+  assert.equal(f.doc.querySelector('#q-soon').textContent,'将在 1 分钟内重置');
+  assert.deepEqual([...f.doc.querySelectorAll('[data-testid="app-logo-menu-file-submenu"] span')].map(e=>e.textContent),['新建对话','新建项目']);
+  assert.deepEqual([...f.doc.querySelectorAll('[data-testid="app-logo-menu-zoom-submenu"] span')].map(e=>e.textContent),['放大','重置缩放']);
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.37.0 动态流与悬浮输入框翻译，草稿、卡片正文与详情标题受硬保护',async()=>{
+ const f=await fixture(`<button data-testid="feeds-button">Feeds</button>
+ <div data-testid="feeds-view">
+  <header><h1>Feeds</h1><button id="feed-reset">Reset (2 cleared)</button></header>
+  <div data-testid="feed">
+   <div role="group" aria-label="Filter feed"><button><span>All</span><span>5</span></button><button><span>Needs you</span><span>2</span></button><button><span>Done</span><span>1</span></button></div>
+   <div data-testid="feed-caught-up"><p>You're all caught up</p><p>2 agents are working quietly in the background. Anything that needs your input will show up here.</p><button id="feed-show-all">Show all (3)</button><button id="feed-restore">Restore 2 cleared</button></div>
+   <div data-testid="feed-card-body"><h3>Settings</h3><p data-testid="feed-card-latest-reply">Feeds</p></div>
+   <div data-testid="feed-reply"><textarea placeholder="Reply, or approve with changes…" aria-label="Reply, or approve with changes…">Settings draft</textarea><button data-testid="feed-reply-send" aria-label="Send reply"></button></div>
+  </div>
+  <aside data-testid="feed-details"><header><div><span>Settings</span><button id="fd-open">Open conversation</button></div><h2>Settings</h2></header><section data-testid="feed-details-plan-content"><h3>Overview</h3></section></aside>
+ </div>
+ <button data-testid="aux-pane-floating-composer-trigger"><span class="opacity-60" id="fc-empty">Ask anything</span></button>
+ <button data-testid="aux-pane-floating-composer-trigger"><span class="opacity-90" id="fc-draft">Ask anything</span></button>
+ <span data-testid="aux-pane-floating-composer-comment-badge"><span>2 Comments</span></span>
+ <span data-testid="aux-pane-floating-composer-attachment-badge"><span>3 Attached</span></span>
+ <button data-testid="aux-pane-floating-composer-status" aria-label="Working — restore split view" title="Working"><span>Working</span></button>`);
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="feeds-button"]').textContent,'动态');
+  assert.equal(f.doc.querySelector('[data-testid="feeds-view"] h1').textContent,'动态');
+  assert.equal(f.doc.querySelector('#feed-reset').textContent,'重置（已清除 2 项）');
+  assert.deepEqual([...f.doc.querySelectorAll('[data-testid="feed"] [role="group"] button span:first-child')].map(e=>e.textContent),['全部','需要你处理','已完成']);
+  assert.equal(f.doc.querySelector('[data-testid="feed-caught-up"] p:first-child').textContent,'全部都处理完了');
+  assert.equal(f.doc.querySelector('[data-testid="feed-caught-up"] p:nth-child(2)').textContent,'2 个智能体正在后台静默运行。需要你处理的内容会显示在这里。');
+  assert.equal(f.doc.querySelector('#feed-show-all').textContent,'显示全部（3）');
+  assert.equal(f.doc.querySelector('#feed-restore').textContent,'恢复已清除的 2 项');
+  const feedTextarea=f.doc.querySelector('[data-testid="feed-reply"] textarea');
+  assert.equal(feedTextarea.getAttribute('placeholder'),'回复，或附修改意见批准…');assert.equal(feedTextarea.value,'Settings draft');
+  assert.equal(f.doc.querySelector('#fd-open').textContent,'打开对话');
+  assert.equal(f.doc.querySelector('#fc-empty').textContent,'随便问点什么');
+  assert.equal(f.doc.querySelector('#fc-draft').textContent,'Ask anything');
+  assert.equal(f.doc.querySelector('[data-testid="aux-pane-floating-composer-comment-badge"]').textContent,'2 条批注');
+  assert.equal(f.doc.querySelector('[data-testid="aux-pane-floating-composer-attachment-badge"]').textContent,'3 个附件');
+  const fcStatus=f.doc.querySelector('[data-testid="aux-pane-floating-composer-status"]');
+  assert.equal(fcStatus.textContent,'进行中');assert.equal(fcStatus.getAttribute('aria-label'),'进行中 — 恢复分栏视图');
+  for(const [sel,expected] of [
+   ['[data-testid="feed-card-body"] h3','Settings'],
+   ['[data-testid="feed-card-latest-reply"]','Feeds'],
+   ['[data-testid="feed-details"] h2','Settings'],
+   ['[data-testid="feed-details-plan-content"] h3','Overview']
+  ]) assert.equal(f.doc.querySelector(sel).textContent,expected,sel);
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.37.0 远程团队会话搜索与智能体菜单翻译，消息气泡、智能体名与提及项受硬保护',async()=>{
+ const f=await fixture(`<div data-testid="agent-remote-session-search">
+  <input data-testid="agent-remote-session-search-input" placeholder="Search messages…" aria-label="Search messages in this chat" value="Settings"/>
+  <button data-testid="agent-remote-session-search-count">12+ matches</button>
+  <div data-testid="agent-remote-session-search-older-banner"><span>Searching 50 loaded messages — older history available</span><button data-testid="agent-remote-session-search-load-older">Load older</button></div>
+  <div data-testid="agent-remote-session-search-empty">No messages matching “Settings” in loaded messages.</div>
+  <button data-testid="agent-remote-session-search-result"><span>Settings</span><span>Feeds</span></button>
+ </div>
+ <div role="menu">
+  <div>Show in Sidebar (2/4)</div>
+  <div data-testid="sidebar-agents-show-item"><span>Settings</span></div>
+  <button data-testid="agents-hide-non-admin-btn">Hide non-admin (2)</button>
+  <button data-testid="agents-show-all-btn">Show all (1 hidden)</button>
+ </div>
+ <div role="listbox" data-testid="chat-mention-menu" aria-label="Mention suggestions"><div data-testid="chat-mention-section-header">People</div><div role="option" data-testid="chat-mention-option-alice">Settings</div></div>
+ <div data-testid="agent-message-bubble"><h2>Settings</h2><div data-testid="chat-credential-card"><span>Network Secret</span></div></div>
+ <div data-testid="teammate-message-bubble"><span data-testid="session-speaker-label">Settings</span><span data-testid="session-ref-title">Feeds</span></div>`);
+ try {
+  const sessInput=f.doc.querySelector('[data-testid="agent-remote-session-search-input"]');
+  assert.equal(sessInput.getAttribute('placeholder'),'搜索消息…');assert.equal(sessInput.value,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="agent-remote-session-search-count"]').textContent,'12+ 条匹配');
+  assert.equal(f.doc.querySelector('[data-testid="agent-remote-session-search-older-banner"] span').textContent,'正在搜索已加载的 50 条消息 — 可加载更早历史');
+  assert.equal(f.doc.querySelector('[data-testid="agent-remote-session-search-empty"]').textContent,'已加载消息中未找到匹配“Settings”的内容。');
+  assert.equal(f.doc.querySelector('[role="menu"] > div:first-child').textContent,'在侧栏中显示（2/4）');
+  assert.equal(f.doc.querySelector('[data-testid="agents-hide-non-admin-btn"]').textContent,'隐藏非管理员（2）');
+  assert.equal(f.doc.querySelector('[data-testid="agents-show-all-btn"]').textContent,'显示全部（已隐藏 1 项）');
+  assert.equal(f.doc.querySelector('[data-testid="chat-mention-section-header"]').textContent,'成员');
+  for(const [sel,expected] of [
+   ['[data-testid="agent-remote-session-search-result"]','SettingsFeeds'],
+   ['[data-testid="sidebar-agents-show-item"]','Settings'],
+   ['[data-testid="chat-mention-option-alice"]','Settings'],
+   ['[data-testid="agent-message-bubble"] h2','Settings'],
+   ['[data-testid="chat-credential-card"]','Network Secret'],
+   ['[data-testid="session-speaker-label"]','Settings'],
+   ['[data-testid="session-ref-title"]','Feeds']
+  ]) assert.equal(f.doc.querySelector(sel).textContent,expected,sel);
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.38.0 Gemini API 密钥、可用重置次数、上下文用量与模型组徽标翻译，密钥与模型名受保护',async()=>{
+ const f=await fixture(`<div class="settings-modal-container">
+  <div data-testid="api-keys-section">
+   <span>Gemini API Key</span>
+   <span data-testid="api-keys-status-badge">Active</span>
+   <form data-testid="api-keys-form">
+    <span id="sr-key">Saved Gemini API key ending in 9f3a</span>
+    <input data-testid="gemini-api-key-input" aria-label="Gemini API key" placeholder="Enter API key" value="AIza-secret"/>
+    <button data-testid="gemini-api-key-visibility-toggle" aria-label="Show API key"></button>
+    <button data-testid="gemini-api-key-clear-button" aria-label="Delete key" title="Delete key"></button>
+   </form>
+  </div>
+  <div data-testid="models-quota-section">
+   <span data-testid="banked-resets-covered-badge">Covered by Banked Resets</span>
+   <span data-testid="banked-resets-count">2 available</span>
+   <div data-testid="banked-resets-section">
+    <div data-testid="banked-reset-row-r1">
+     <span id="br-name">Gemini quota reset</span>
+     <span id="br-left">2 left</span>
+     <span id="br-exp">Gemini 5h + 7d · Expires Dec 31 (5d left)</span>
+     <button data-testid="banked-reset-claim-button-r1">Use reset</button>
+    </div>
+   </div>
+   <div data-testid="banked-reset-confirm-modal">
+    <p data-testid="banked-reset-confirm-description"><span>1 banked reset</span><span id="br-mexp">, expires Dec 31</span></p>
+    <p data-testid="banked-reset-quota-to-spare-warning">You still have at least 20% quota remaining. Unused quota won't carry over.</p>
+    <button data-testid="banked-reset-confirm-button">Reset Gemini usage</button>
+   </div>
+  </div>
+ </div>
+ <span data-testid="input-box-notification-card-badge">2 banked resets available</span>
+ <button data-testid="context-usage-indicator" aria-label="Context window 42% full"></button>
+ <div data-testid="context-usage-panel">
+  <div id="cu-title">Context Window</div>
+  <span id="cu-pct">42% used</span>
+  <span id="cu-tok"></span>
+  <div role="img" id="cu-bar" aria-label="42% of the context window used"></div>
+  <dl><dt id="cu-inst">Instructions and tools</dt><dt id="cu-conv">Conversation</dt><dt id="cu-free">Free</dt></dl>
+  <p id="cu-comp">Compacted since the last response; counts update after the next one.</p>
+ </div>
+ <div data-testid="model-selector-panel">
+  <div data-testid="model-selector-effort-group-row" data-model-base="Gemini 4 Neon">
+   <span data-testid="model-selector-effort-group" data-model-base="Gemini 4 Neon">Gemini 4 Neon</span>
+   <div class="bg-secondary rounded-full"><span id="eg-badge">New</span></div>
+  </div>
+  <div data-testid="model-selector-api-key-note">Using your Gemini API key</div>
+  <button data-testid="model-selector-manage-api-key"><span>Manage API Key</span></button>
+ </div>`);
+ try {
+  // Simulate React split sibling text nodes for token counts
+  const cuTok=f.doc.querySelector('#cu-tok');
+  cuTok.append(f.doc.createTextNode('12.3K'),f.doc.createTextNode(' of'),f.doc.createTextNode(' '),f.doc.createTextNode('1M'),f.doc.createTextNode(' tokens'));
+  await new Promise(r=>setTimeout(r,20));
+  const keyInput=f.doc.querySelector('[data-testid="gemini-api-key-input"]');
+  assert.equal(keyInput.getAttribute('placeholder'),'输入 API 密钥');assert.equal(keyInput.value,'AIza-secret');
+  assert.equal(f.doc.querySelector('#sr-key').textContent,'已保存的 Gemini API 密钥（尾号 9f3a）');
+  assert.equal(f.doc.querySelector('[data-testid="api-keys-status-badge"]').textContent,'活跃');
+  assert.equal(f.doc.querySelector('[data-testid="gemini-api-key-visibility-toggle"]').getAttribute('aria-label'),'显示 API 密钥');
+  assert.equal(f.doc.querySelector('[data-testid="gemini-api-key-clear-button"]').getAttribute('title'),'删除密钥');
+  assert.equal(f.doc.querySelector('[data-testid="banked-resets-covered-badge"]').textContent,'支持配额重置');
+  assert.equal(f.doc.querySelector('[data-testid="banked-resets-count"]').textContent,'可用 2 次');
+  assert.equal(f.doc.querySelector('#br-name').textContent,'Gemini 配额重置');
+  assert.equal(f.doc.querySelector('#br-left').textContent,'剩余 2 次');
+  assert.equal(f.doc.querySelector('#br-exp').textContent,'Gemini 5h + 7d · 有效期至 Dec 31（剩余 5 天）');
+  assert.equal(f.doc.querySelector('[data-testid="banked-reset-claim-button-r1"]').textContent,'使用重置');
+  assert.equal(f.doc.querySelector('[data-testid="banked-reset-confirm-description"] span').textContent,'1 次可用重置');
+  assert.equal(f.doc.querySelector('#br-mexp').textContent,'，有效期至 Dec 31');
+  assert.equal(f.doc.querySelector('[data-testid="banked-reset-confirm-button"]').textContent,'重置 Gemini 用量');
+  assert.equal(f.doc.querySelector('[data-testid="input-box-notification-card-badge"]').textContent,'可用 2 次重置');
+  assert.equal(f.doc.querySelector('[data-testid="context-usage-indicator"]').getAttribute('aria-label'),'上下文窗口已使用 42%');
+  assert.equal(f.doc.querySelector('#cu-title').textContent,'上下文窗口');
+  assert.equal(f.doc.querySelector('#cu-pct').textContent,'已使用 42%');
+  assert.equal(cuTok.textContent,'12.3K / 1M tokens');
+  assert.equal(f.doc.querySelector('#cu-bar').getAttribute('aria-label'),'已使用 42% 的上下文窗口');
+  assert.equal(f.doc.querySelector('#cu-inst').textContent,'指令与工具');
+  assert.equal(f.doc.querySelector('#cu-free').textContent,'剩余可用');
+  assert.equal(f.doc.querySelector('[data-testid="model-selector-effort-group"]').textContent,'Gemini 4 Neon');
+  assert.equal(f.doc.querySelector('#eg-badge').textContent,'新');
+  assert.equal(f.doc.querySelector('[data-testid="model-selector-api-key-note"]').textContent,'正在使用你的 Gemini API 密钥');
+  assert.equal(f.doc.querySelector('[data-testid="model-selector-manage-api-key"] span').textContent,'管理 API 密钥');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.38.0 工作区信任与 Chrome Cookie 导入翻译，路径、站点域名与配置文件名受硬保护',async()=>{
+ const f=await fixture(`<div role="dialog">
+  <h2>Trust folders in Settings?</h2>
+  <div data-testid="workspace-trust-modal">
+   <ul data-testid="workspace-trust-folder-list" aria-label="Untrusted folders">
+    <li data-testid="workspace-trust-folder">C:\\Users\\Dev\\Settings</li>
+   </ul>
+   <button data-testid="workspace-trust-stay-restricted-btn">Stay restricted</button>
+   <button data-testid="workspace-trust-confirm-btn">Trust</button>
+  </div>
+ </div>
+ <div data-testid="workspace-trust-restricted-banner">
+  <span data-testid="workspace-trust-banner-text">This project is in Restricted Mode</span>
+  <button data-testid="workspace-trust-banner-trust-btn">Trust</button>
+ </div>
+ <div data-testid="folder-trust-control">
+  <span data-testid="folder-trust-badge">Not trusted</span>
+  <button data-testid="folder-trust-btn" aria-label="Trust C:\\Settings">Trust</button>
+ </div>
+ <div role="dialog" data-testid="browser-site-data-dialog">
+  <button data-testid="browser-site-data-chrome-profile-trigger"><span id="cp-ph">Select Chrome profile</span><span id="cp-name">Settings</span></button>
+  <button data-testid="browser-site-data-open-chrome-import">Import from Chrome</button>
+  <p data-testid="browser-site-data-chrome-no-match">No sites match “github”.</p>
+  <ul aria-label="Sites in Chrome">
+   <li data-testid="browser-site-data-chrome-site">
+    <span class="truncate" id="cs-host">Settings</span>
+    <span id="cs-status">Signed in in Chrome</span>
+    <button id="cs-btn">Import</button>
+   </li>
+  </ul>
+ </div>
+ <div data-testid="url-security-chrome-import">
+  <button data-testid="url-security-chrome-profile-select"><span id="up-name">Default</span></button>
+  <button data-testid="url-security-chrome-import-button"><span id="uci-btn">Import cookies from Chrome (example.com)</span></button>
+  <span data-testid="url-security-chrome-import-success">Imported 3 cookies from Chrome Work and reloaded example.com.</span>
+  <span data-testid="url-security-chrome-import-empty">No cookies found for example.com in Chrome.</span>
+ </div>`);
+ try {
+  assert.equal(f.doc.querySelector('[role="dialog"] h2').textContent,'信任 Settings 中的文件夹？');
+  assert.equal(f.doc.querySelector('[data-testid="workspace-trust-folder"]').textContent,'C:\\Users\\Dev\\Settings');
+  assert.equal(f.doc.querySelector('[data-testid="workspace-trust-stay-restricted-btn"]').textContent,'保持受限');
+  assert.equal(f.doc.querySelector('[data-testid="workspace-trust-confirm-btn"]').textContent,'信任');
+  assert.equal(f.doc.querySelector('[data-testid="workspace-trust-banner-text"]').textContent,'此项目正处于受限模式');
+  assert.equal(f.doc.querySelector('[data-testid="folder-trust-badge"]').textContent,'未信任');
+  assert.equal(f.doc.querySelector('[data-testid="folder-trust-btn"]').getAttribute('aria-label'),'信任 C:\\Settings');
+  assert.equal(f.doc.querySelector('#cp-ph').textContent,'选择 Chrome 配置文件');
+  assert.equal(f.doc.querySelector('#cp-name').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="browser-site-data-open-chrome-import"]').textContent,'从 Chrome 导入');
+  assert.equal(f.doc.querySelector('[data-testid="browser-site-data-chrome-no-match"]').textContent,'没有匹配“github”的站点。');
+  assert.equal(f.doc.querySelector('#cs-host').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#cs-status').textContent,'已在 Chrome 中登录');
+  assert.equal(f.doc.querySelector('#cs-btn').textContent,'导入');
+  assert.equal(f.doc.querySelector('#up-name').textContent,'Default');
+  assert.equal(f.doc.querySelector('#uci-btn').textContent,'从 Chrome 导入 Cookie（example.com）');
+  assert.equal(f.doc.querySelector('[data-testid="url-security-chrome-import-success"]').textContent,'已从 Chrome Work 导入 3 个 Cookie 并重新加载 example.com。');
+  assert.equal(f.doc.querySelector('[data-testid="url-security-chrome-import-empty"]').textContent,'在 Chrome 中未找到 example.com 的 Cookie。');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.38.0 计算机应用权限、敏感确认卡片与实时浏览器翻译，应用名/目标文本/标签页受硬保护',async()=>{
+ const f=await fixture(`<div class="settings-modal-container">
+  <div data-testid="computer-app-policies">
+   <h3>Computer use: app permissions</h3>
+   <button data-testid="computer-app-policies-revoke-all">Revoke all Always</button>
+   <div data-testid="computer-app-policies-status">App permissions were reset: every app asks again.</div>
+   <div><span class="truncate" id="cap-name">Settings</span><span class="block truncate" id="cap-bundle">com.apple.Settings · Never used</span>
+    <div data-testid="computer-app-policy-select-com.apple.Settings"><button>Ask</button><button>Always</button><button>Never</button></div>
+   </div>
+  </div>
+ </div>
+ <div data-testid="computer-confirmation-card">
+  <div class="font-medium" id="cc-head">Confirm before the agent continues</div>
+  <div data-testid="computer-confirmation-agent">
+   <div class="font-medium" id="cc-ag-head">Agent's description (not verified)</div>
+   <div class="whitespace-pre-wrap break-words" id="cc-ag-body">Settings</div>
+  </div>
+  <div>
+   <div class="flex gap-1.5"><span class="shrink-0 text-secondary-foreground" id="cc-lbl-app"></span><span class="break-words" id="cc-val-app">Settings</span></div>
+   <div class="flex gap-1.5"><span class="shrink-0 text-secondary-foreground" id="cc-lbl-txt"></span><span class="break-words" id="cc-val-txt">Approve</span></div>
+  </div>
+  <div data-testid="computer-confirmation-message">Take a moment to review, then try again.</div>
+  <button data-testid="computer-confirmation-approve">Approve</button>
+  <button data-testid="computer-confirmation-take-over">Take over myself</button>
+  <button data-testid="computer-confirmation-deny">Deny &amp; Stop</button>
+ </div>
+ <div data-testid="computer-stop-all-notice"><span>Stopped 2 agents · Always-allowed apps unchanged</span><button data-testid="computer-stop-all-notice-manage">Manage</button></div>
+ <div data-testid="live-browser-view">
+  <div data-testid="live-browser-status"><span>Starting the browser…</span></div>
+  <button data-testid="live-browser-take-control">Take control</button>
+  <div role="tablist" aria-label="Browser agents"><button data-testid="live-browser-tab"><span>Settings</span><span>Overview</span></button></div>
+  <div data-testid="live-browser-message">The browser has not started yet</div>
+ </div>`);
+ try {
+  f.doc.querySelector('#cc-lbl-app').append(f.doc.createTextNode('App'),f.doc.createTextNode(':'));
+  f.doc.querySelector('#cc-lbl-txt').append(f.doc.createTextNode('Text to send'),f.doc.createTextNode(':'));
+  await new Promise(r=>setTimeout(r,20));
+  assert.equal(f.doc.querySelector('[data-testid="computer-app-policies"] h3').textContent,'计算机操作：应用权限');
+  assert.equal(f.doc.querySelector('[data-testid="computer-app-policies-revoke-all"]').textContent,'撤销全部“始终”授权');
+  assert.equal(f.doc.querySelector('[data-testid="computer-app-policies-status"]').textContent,'应用权限已重置：所有应用将重新询问。');
+  assert.equal(f.doc.querySelector('#cap-name').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#cap-bundle').textContent,'com.apple.Settings · Never used');
+  assert.deepEqual([...f.doc.querySelectorAll('[data-testid="computer-app-policy-select-com.apple.Settings"] button')].map(e=>e.textContent),['询问','始终','从不']);
+  assert.equal(f.doc.querySelector('#cc-head').textContent,'请确认后再让智能体继续');
+  assert.equal(f.doc.querySelector('#cc-ag-head').textContent,'智能体的描述（未经验证）');
+  assert.equal(f.doc.querySelector('#cc-ag-body').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#cc-lbl-app').textContent,'应用：');
+  assert.equal(f.doc.querySelector('#cc-val-app').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#cc-lbl-txt').textContent,'将发送的文本：');
+  assert.equal(f.doc.querySelector('#cc-val-txt').textContent,'Approve');
+  assert.equal(f.doc.querySelector('[data-testid="computer-confirmation-message"]').textContent,'请先仔细查看后再重试。');
+  assert.equal(f.doc.querySelector('[data-testid="computer-confirmation-approve"]').textContent,'批准');
+  assert.equal(f.doc.querySelector('[data-testid="computer-confirmation-take-over"]').textContent,'由我接管');
+  assert.equal(f.doc.querySelector('[data-testid="computer-confirmation-deny"]').textContent,'拒绝并停止');
+  assert.equal(f.doc.querySelector('[data-testid="computer-stop-all-notice"] span').textContent,'已停止 2 个智能体 · 始终允许的应用设置未变');
+  assert.equal(f.doc.querySelector('[data-testid="live-browser-status"] span').textContent,'正在启动浏览器…');
+  assert.equal(f.doc.querySelector('[data-testid="live-browser-take-control"]').textContent,'接管控制');
+  assert.equal(f.doc.querySelector('[data-testid="live-browser-tab"]').textContent,'SettingsOverview');
+  assert.equal(f.doc.querySelector('[data-testid="live-browser-message"]').textContent,'浏览器尚未启动');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.38.0 语音通话反馈、技能替换上传、动态 OAuth、归档横幅与消息送达状态翻译，技能名与回调 URI 受保护',async()=>{
+ const f=await fixture(`<div data-testid="voice-call-feedback">
+  <span>Rate call</span>
+  <button data-testid="voice-call-feedback-up" aria-label="Good voice call"></button>
+  <div data-testid="voice-call-feedback-details">
+   <div>What did you like? Select any that apply (optional).</div>
+   <button data-testid="voice-call-feedback-chip-accurate">Accurate</button>
+   <textarea data-testid="voice-call-feedback-text" aria-label="Additional voice call feedback" placeholder="What did you like about this call? (optional)">Settings feedback</textarea>
+   <button data-testid="voice-call-feedback-submit">Submit</button>
+  </div>
+ </div>
+ <div data-testid="archived-chat-banner">This chat is archived.<button data-testid="archived-chat-restore-button">Restore</button></div>
+ <button data-testid="upload-all-local-skills-button">Upload all local (3)</button>
+ <button data-testid="upload-local-skill-button" aria-label="Upload my-skill to Remote">Upload</button>
+ <div data-testid="uploading-skill-row"><span>Uploading <strong>Settings</strong>...</span></div>
+ <div data-testid="replace-skill-modal"><div>A personal skill named <strong>Settings</strong> already exists. Replace it with the selected folder?</div><button data-testid="confirm-replace-skill">Replace</button></div>
+ <div data-testid="remote-plugin-contents"><h3>Skills</h3><p id="rp-desc">Settings</p><h3>MCP servers</h3></div>
+ <div data-testid="dynamic-oauth-callback-uri-hint"><span>If your server requires an OAuth redirect URI, register:</span><code data-testid="dynamic-oauth-callback-uri">https://example.com/Settings</code><button data-testid="dynamic-oauth-copy-callback-uri" aria-label="Copy OAuth redirect URI">Copy</button></div>
+ <div data-testid="seasonal-touches-setting-row"><span>Seasonal touches</span><span>Small holiday details through Jan 1</span></div>
+ <button data-testid="holiday-frost-dismiss-button" aria-label="Hide Seasonal Touches"><span>Hide snow</span></button>
+ <div data-testid="session-delivery-chip" title="Queued for delivery to the agent"><span>Queued</span></div>
+ <span data-testid="session-message-retry-error">Settings</span>
+ <button data-testid="changed-files-show-more">Show 200 more (1,250 remaining)</button>`);
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="voice-call-feedback"] span').textContent,'为通话评分');
+  assert.equal(f.doc.querySelector('[data-testid="voice-call-feedback-up"]').getAttribute('aria-label'),'语音通话体验好');
+  assert.equal(f.doc.querySelector('[data-testid="voice-call-feedback-chip-accurate"]').textContent,'准确');
+  const vfb=f.doc.querySelector('[data-testid="voice-call-feedback-text"]');
+  assert.equal(vfb.getAttribute('placeholder'),'你对这次通话满意的地方？（可选）');assert.equal(vfb.value,'Settings feedback');
+  assert.equal(f.doc.querySelector('[data-testid="archived-chat-banner"]').textContent,'此对话已归档。恢复');
+  assert.equal(f.doc.querySelector('[data-testid="upload-all-local-skills-button"]').textContent,'上传全部本地技能（3）');
+  assert.equal(f.doc.querySelector('[data-testid="upload-local-skill-button"]').getAttribute('aria-label'),'将 my-skill 上传到远程');
+  assert.equal(f.doc.querySelector('[data-testid="uploading-skill-row"] strong').textContent,'Settings');
+  assert.ok(f.doc.querySelector('[data-testid="uploading-skill-row"]').textContent.includes('正在上传'));
+  assert.equal(f.doc.querySelector('[data-testid="replace-skill-modal"] strong').textContent,'Settings');
+  assert.ok(f.doc.querySelector('[data-testid="replace-skill-modal"]').textContent.includes('的个人技能已存在'));
+  assert.deepEqual([...f.doc.querySelectorAll('[data-testid="remote-plugin-contents"] h3')].map(e=>e.textContent),['技能','MCP 服务器']);
+  assert.equal(f.doc.querySelector('#rp-desc').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="dynamic-oauth-callback-uri"]').textContent,'https://example.com/Settings');
+  assert.equal(f.doc.querySelector('[data-testid="dynamic-oauth-copy-callback-uri"]').getAttribute('aria-label'),'复制 OAuth 重定向 URI');
+  assert.equal(f.doc.querySelector('[data-testid="seasonal-touches-setting-row"]').textContent,'节日装饰截至 1 月 1 日的节日小装饰');
+  assert.equal(f.doc.querySelector('[data-testid="holiday-frost-dismiss-button"]').textContent,'隐藏雪花');
+  assert.equal(f.doc.querySelector('[data-testid="session-delivery-chip"]').getAttribute('title'),'已排队，等待发送给智能体');
+  assert.equal(f.doc.querySelector('[data-testid="session-delivery-chip"] span').textContent,'已排队');
+  assert.equal(f.doc.querySelector('[data-testid="session-message-retry-error"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="changed-files-show-more"]').textContent,'再显示 200 项（剩余 1,250 项）');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.39.0 计算机实时视图、子智能体步骤与窗口标题硬保护',async()=>{
+ const f=await fixture(`<div data-testid="computer-live-pane">
+  <div role="tablist" aria-label="Computer windows" data-testid="computer-live-window-strip">
+   <button role="tab" data-testid="computer-live-window-tab" title="Settings"><span>Settings</span></button>
+  </div>
+  <div data-testid="computer-live-state-idle"><span>No active computer session</span></div>
+  <div data-testid="computer-live-state-starting"><span>Starting computer view…</span></div>
+  <div data-testid="computer-live-state-locked"><span>Screen is locked</span></div>
+  <div data-testid="computer-live-state-minimized"><span>Safari is minimized</span></div>
+  <div data-testid="computer-live-state-no-preview"><span>Computer is working</span><span>Live preview unavailable</span></div>
+  <div data-testid="computer-live-state-redacted"><span>Window hidden for privacy</span><span>A password or secure field is on screen</span></div>
+  <div data-testid="computer-live-state-error"><span>Could not connect to computer view</span><button data-testid="computer-live-reconnect-button">Reconnect</button></div>
+  <button data-testid="computer-live-stop-button">Stop</button>
+ </div>
+ <button data-testid="computer-subagent-steps-earlier">Show 4 earlier steps</button>
+ <ol aria-label="Computer steps"><li data-testid="computer-subagent-step"><div><span>Settings</span></div></li></ol>`);
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-window-strip"]').getAttribute('aria-label'),'计算机窗口');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-window-tab"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-window-tab"]').getAttribute('title'),'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-state-idle"]').textContent,'当前没有活跃的计算机会话');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-state-starting"]').textContent,'正在启动计算机视图…');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-state-locked"]').textContent,'屏幕已锁定');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-state-minimized"]').textContent,'Safari 已最小化');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-state-no-preview"]').textContent,'正在操作计算机实时预览不可用');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-state-redacted"]').textContent,'为保护隐私已隐藏窗口屏幕上存在密码或安全输入框');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-state-error"] span').textContent,'无法连接到计算机视图');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-reconnect-button"]').textContent,'重新连接');
+  assert.equal(f.doc.querySelector('[data-testid="computer-live-stop-button"]').textContent,'停止');
+  assert.equal(f.doc.querySelector('[data-testid="computer-subagent-steps-earlier"]').textContent,'显示较早的 4 个步骤');
+  assert.equal(f.doc.querySelector('ol').getAttribute('aria-label'),'计算机操作步骤');
+  assert.equal(f.doc.querySelector('[data-testid="computer-subagent-step"]').textContent,'Settings');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.39.0 推迟提醒、已删父对话、表情动画设置、Agent Access、重启按钮与解析错误卡片',async()=>{
+ const f=await fixture(`<div class="settings-modal-container">
+  <button data-testid="settings-nav-item-AgentAccess"><span>Agent Access</span></button>
+  <div data-testid="agent-emotes-setting-row"><span>Agent emotes</span><span>Play hover and status emotes on agent avatars</span></div>
+  <button data-testid="gemini-api-key-relaunch-button">Relaunch</button>
+  <div data-testid="settings-error-messages-card" role="alert">
+   <span id="err-head">Failed to parse settings. Fix and restart.</span>
+   <div id="err-raw">Settings</div>
+   <button data-testid="settings-error-messages-copy-button" aria-label="Copy error messages" title="Copy error messages"></button>
+  </div>
+ </div>
+ <span data-testid="conversation-hover-card-machine"><span data-testid="conversation-hover-card-machine-name">Settings</span><span data-testid="conversation-hover-card-machine-offline"> · Offline</span></span>
+ <div data-testid="fork-banner-deleted-parent"><span>Forked from</span><span>Deleted conversation</span></div>
+ <div data-testid="forked-parent-deleted"><p>Original conversation was deleted</p><p>The conversation this was forked from is no longer available.</p><button>Close split view</button></div>
+ <div data-testid="read-only-conversation-notice"><span>This subagent was killed and can no longer be messaged.</span></div>
+ <span data-testid="automation-last-run-starting">Starting…</span>
+ <span data-testid="permission-workflow-header">Settings</span>
+ <span data-testid="image-gen-delight-pill">Neon Banana</span>
+ <button data-testid="conversation-snooze-button" aria-label="Snooze conversation"></button>
+ <button data-testid="conversation-unsnooze-button" aria-label="Wake now"></button>`);
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="settings-nav-item-AgentAccess"]').textContent,'智能体访问权限');
+  assert.equal(f.doc.querySelector('[data-testid="agent-emotes-setting-row"]').textContent,'智能体表情动画在智能体头像上播放悬停与状态表情动画');
+  assert.equal(f.doc.querySelector('[data-testid="gemini-api-key-relaunch-button"]').textContent,'重新启动');
+  assert.equal(f.doc.querySelector('#err-head').textContent,'无法解析设置文件，请修复后重启。');
+  assert.equal(f.doc.querySelector('#err-raw').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="settings-error-messages-copy-button"]').getAttribute('aria-label'),'复制错误信息');
+  assert.equal(f.doc.querySelector('[data-testid="conversation-hover-card-machine-name"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="conversation-hover-card-machine-offline"]').textContent,' · 离线');
+  assert.equal(f.doc.querySelector('[data-testid="fork-banner-deleted-parent"]').textContent,'分叉自已删除的对话');
+  assert.equal(f.doc.querySelector('[data-testid="forked-parent-deleted"] p').textContent,'原始对话已被删除');
+  assert.equal(f.doc.querySelector('[data-testid="forked-parent-deleted"] button').textContent,'关闭分栏视图');
+  assert.equal(f.doc.querySelector('[data-testid="read-only-conversation-notice"]').textContent,'此子智能体已终止，无法继续发送消息。');
+  assert.equal(f.doc.querySelector('[data-testid="automation-last-run-starting"]').textContent,'正在启动…');
+  assert.equal(f.doc.querySelector('[data-testid="permission-workflow-header"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="image-gen-delight-pill"]').textContent,'Neon Banana');
+  assert.equal(f.doc.querySelector('[data-testid="conversation-snooze-button"]').getAttribute('aria-label'),'推迟对话提醒');
+  assert.equal(f.doc.querySelector('[data-testid="conversation-unsnooze-button"]').getAttribute('aria-label'),'立即唤醒');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.39.0 自定义远程 MCP 服务器、套餐选择、企业 SSO 与访问受限页翻译，名称/URL/项目 ID 与策略正文受保护',async()=>{
+ const f=await fixture(`<div data-testid="user-mcp-servers">
+  <button data-testid="add-user-mcp-server">Add MCP server</button>
+  <li data-testid="user-mcp-server-srv1">
+   <span id="mcp-name">Settings</span>
+   <span id="mcp-url" class="text-sm text-muted-foreground truncate">https://mcp.example.com/Settings</span>
+   <button id="mcp-signin">Sign in</button>
+   <button id="mcp-remove">Remove</button>
+  </li>
+  <form data-testid="add-user-mcp-server-form">
+   <label>Name<input data-testid="user-mcp-server-name" value="Settings"></label>
+   <label>Server URL<input data-testid="user-mcp-server-url" placeholder="https://mcp.example.com/mcp" value="https://mcp.example.com/mcp"></label>
+   <fieldset><legend>Authentication</legend><label><input type="radio" data-testid="user-mcp-server-auth-oauth">Sign in with OAuth</label><label><input type="radio" data-testid="user-mcp-server-auth-none">None</label></fieldset>
+   <button data-testid="add-user-mcp-server-cancel">Cancel</button>
+   <button data-testid="add-user-mcp-server-submit">Add</button>
+  </form>
+ </div>
+ <div data-testid="select-plan-screen">
+  <h1>Select plan</h1>
+  <div data-testid="select-plan-card">
+   <div role="radio" data-testid="select-plan-row">
+    <span id="plan-title">Settings</span><span id="plan-proj">Settings</span>
+    <span id="plan-sub">Limited usage at no cost</span>
+   </div>
+  </div>
+  <button data-testid="select-plan-other-billing"><span>Other plan options</span><span>I have a Gemini Enterprise plan or a Google Cloud project</span></button>
+  <button data-testid="select-plan-next">Next</button>
+ </div>
+ <button data-testid="onboarding-unified-sign-in" title="Continue with Google">Continue with Google</button>
+ <button data-testid="onboarding-enterprise-sso-toggle"><span>Use enterprise SSO</span></button>
+ <button data-testid="onboarding-sso-submit">Sign in with SSO</button>
+ <div data-testid="jetbox-access-blocked-screen">
+  <div role="alert"><div id="blk-title">Access restricted</div><p data-testid="jetbox-access-blocked-message">Settings</p></div>
+  <button data-testid="jetbox-access-blocked-reload-button">Reload</button>
+  <button data-testid="jetbox-access-blocked-sign-out-button">Sign Out</button>
+ </div>`);
+ const urlSpan=f.doc.querySelector('#mcp-url');
+ urlSpan.appendChild(f.doc.createTextNode(' · Connected'));
+ await new Promise(r=>setTimeout(r,40));
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="add-user-mcp-server"]').textContent,'添加 MCP 服务器');
+  assert.equal(f.doc.querySelector('#mcp-name').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#mcp-url').textContent,'https://mcp.example.com/Settings · 已连接');
+  assert.equal(f.doc.querySelector('#mcp-signin').textContent,'登录');
+  assert.equal(f.doc.querySelector('#mcp-remove').textContent,'移除');
+  assert.equal(f.doc.querySelector('[data-testid="user-mcp-server-name"]').value,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="user-mcp-server-url"]').getAttribute('placeholder'),'https://mcp.example.com/mcp');
+  assert.equal(f.doc.querySelector('[data-testid="add-user-mcp-server-form"] legend').textContent,'身份验证');
+  assert.equal(f.doc.querySelector('[data-testid="select-plan-screen"] h1').textContent,'选择套餐');
+  assert.equal(f.doc.querySelector('#plan-title').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#plan-proj').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#plan-sub').textContent,'免费版有限额度');
+  assert.equal(f.doc.querySelector('[data-testid="select-plan-other-billing"] span').textContent,'其他套餐选项');
+  assert.equal(f.doc.querySelector('[data-testid="select-plan-next"]').textContent,'下一步');
+  assert.equal(f.doc.querySelector('[data-testid="onboarding-enterprise-sso-toggle"]').textContent,'使用企业单点登录（SSO）');
+  assert.equal(f.doc.querySelector('[data-testid="onboarding-sso-submit"]').textContent,'使用 SSO 登录');
+  assert.equal(f.doc.querySelector('#blk-title').textContent,'访问受限');
+  assert.equal(f.doc.querySelector('[data-testid="jetbox-access-blocked-message"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="jetbox-access-blocked-reload-button"]').textContent,'重新加载');
+  assert.equal(f.doc.querySelector('[data-testid="jetbox-access-blocked-sign-out-button"]').textContent,'退出登录');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});
+
+test('2.39.0 团队智能体弹窗、会话状态组、附件、话题动态流与路由条翻译及用户内容硬保护',async()=>{
+ const f=await fixture(`<button data-testid="new-team-agents-pill" aria-label="3 new agents available" title="3 new agents available"><span>3</span></button>
+ <div data-testid="new-team-agents-popover" aria-label="3 new team agents available">
+  <span id="nt-head">3 new team agents available</span>
+  <span id="nt-sub">Choose which agents to show in your sidebar.</span>
+  <div data-testid="new-team-agent-row-a1">
+   <span id="nt-name">Settings</span><span id="nt-role" class="rounded-full">Member</span>
+   <button data-testid="new-team-agent-show-a1">Show</button><button data-testid="new-team-agent-hide-a1">Hide</button>
+  </div>
+  <button data-testid="new-team-agents-show-all">Show all (3)</button>
+  <button data-testid="new-team-agents-hide-all">Hide all</button>
+ </div>
+ <span data-testid="sidebar-agent-row-summary">Settings</span>
+ <span data-testid="sidebar-agent-hover-card-backlog"><span>Automation backlog (3 behind)</span></span>
+ <button data-testid="instance-selector-item-u1">Settings</button>
+ <button data-testid="instance-selector-show-all">Show all (6)</button>
+ <div data-testid="remote-stream-host-missing"><div>Open Desktop Hub window required</div></div>
+ <button data-testid="remote-stream-take-control-button">Take control</button>
+ <div data-testid="session-status-group">
+  <button data-testid="session-status-group-toggle" aria-label="Expand 4 status updates"><span id="st-badge">Status</span><span id="st-cnt">4 status updates</span><span id="st-act">Expand</span></button>
+  <div data-testid="session-status-latest"><div><span id="st-lat-lbl">Latest status</span></div><div class="break-words"><span id="st-lat-body">Latest status</span></div></div>
+  <div data-testid="session-status-row"><div id="st-row-body">Settings</div></div>
+ </div>
+ <div data-testid="session-optimistic-status" data-status="failed" role="alert"><span id="opt-plain">Failed</span><button data-testid="session-optimistic-retry">Retry</button><button data-testid="session-optimistic-dismiss">Dismiss</button></div>
+ <div data-testid="session-optimistic-status" data-status="failed" role="alert"><span id="opt-raw">Failed · Settings</span></div>
+ <div data-testid="session-delivery-chip" data-delivery-state="failed" role="alert"><span id="del-plain">Not delivered</span><span id="del-raw">Failed: Settings</span><button data-testid="session-message-retry">Retry</button></div>
+ <div data-testid="agent-remote-session-attachment-tombstone"><span>Attachment removed</span></div>
+ <button data-testid="agent-remote-session-attachment-error"><span id="att-name">Settings</span><span id="att-retry" class="text-muted-foreground">· Retry</span></button>
+ <div data-testid="topic-feed-thread-row">
+  <span data-testid="topic-feed-thread-title">Settings</span>
+  <span data-testid="topic-feed-thread-need-badge">Approval</span>
+  <span data-testid="topic-feed-thread-summary">Settings</span>
+  <span data-testid="topic-feed-thread-last-reply">Settings</span>
+  <span data-testid="topic-feed-thread-artifact">Settings</span>
+  <span data-testid="topic-feed-thread-reply-count" title="5 messages"><span data-find-ignore="true">5 messages</span></span>
+  <button data-testid="topic-feed-thread-bookmark" aria-label="Bookmark thread"></button>
+ </div>
+ <span data-testid="topic-feed-composer-audience"><span>Everyone in Settings sees this</span></span>
+ <div data-testid="topic-live-match-hints"><span>Possible matches in open threads · click to jump directly</span><button data-testid="topic-live-match-hint-1"><span>Settings</span></button></div>
+ <div data-testid="topic-route-strip-checking">
+  <span data-testid="topic-route-checking-label">Analyzing 4 open threads · 2 workstreams...</span>
+  <button data-testid="topic-route-create-now">Create new now</button>
+  <p data-testid="topic-route-thought-summary">Settings</p>
+  <div data-testid="topic-route-shortlist"><span>Send to:</span><button data-testid="topic-route-shortlist-item-1">Settings</button></div>
+ </div>
+ <div data-testid="topic-route-strip-match" aria-label="Existing thread match">
+  <span>Existing thread found</span><div data-testid="topic-route-match-title">Settings</div><p data-testid="topic-route-match-reason">Settings</p>
+  <button data-testid="topic-route-confirm-route">Route to this thread</button><button data-testid="topic-route-create-instead">Create new instead</button>
+ </div>
+ <div data-testid="topic-route-strip-ambiguous">
+  <div data-testid="topic-route-row-1"><span id="tr-title">Settings</span><button data-testid="topic-route-candidate-1">Route here</button><button data-testid="topic-route-details-toggle-1">Details</button></div>
+ </div>
+ <div data-testid="topic-route-strip-error"><span data-testid="topic-route-error-message">Could not check open threads</span><pre data-testid="topic-route-strip-error-details">Settings</pre></div>`);
+ const pillSpan=f.doc.querySelector('[data-testid="new-team-agents-pill"] span');
+ pillSpan.appendChild(f.doc.createTextNode(' new'));
+ await new Promise(r=>setTimeout(r,40));
+ try {
+  assert.equal(f.doc.querySelector('[data-testid="new-team-agents-pill"]').getAttribute('aria-label'),'有 3 个新智能体可用');
+  assert.equal(f.doc.querySelector('[data-testid="new-team-agents-pill"] span').textContent,'3 个新增');
+  assert.equal(f.doc.querySelector('#nt-head').textContent,'有 3 个新的团队智能体可用');
+  assert.equal(f.doc.querySelector('#nt-name').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#nt-role').textContent,'成员');
+  assert.equal(f.doc.querySelector('[data-testid="new-team-agent-show-a1"]').textContent,'显示');
+  assert.equal(f.doc.querySelector('[data-testid="new-team-agent-hide-a1"]').textContent,'隐藏');
+  assert.equal(f.doc.querySelector('[data-testid="new-team-agents-show-all"]').textContent,'显示全部（3）');
+  assert.equal(f.doc.querySelector('[data-testid="new-team-agents-hide-all"]').textContent,'全部隐藏');
+  assert.equal(f.doc.querySelector('[data-testid="sidebar-agent-row-summary"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="sidebar-agent-hover-card-backlog"]').textContent,'自动化任务积压（3 behind）');
+  assert.equal(f.doc.querySelector('[data-testid="instance-selector-item-u1"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="instance-selector-show-all"]').textContent,'显示全部（6）');
+  assert.equal(f.doc.querySelector('[data-testid="remote-stream-host-missing"]').textContent,'需要打开桌面主窗口');
+  assert.equal(f.doc.querySelector('[data-testid="remote-stream-take-control-button"]').textContent,'接管控制');
+  assert.equal(f.doc.querySelector('[data-testid="session-status-group-toggle"]').getAttribute('aria-label'),'展开 4 条状态更新');
+  assert.equal(f.doc.querySelector('#st-badge').textContent,'状态');
+  assert.equal(f.doc.querySelector('#st-cnt').textContent,'4 条状态更新');
+  assert.equal(f.doc.querySelector('#st-act').textContent,'展开');
+  assert.equal(f.doc.querySelector('#st-lat-lbl').textContent,'最新状态');
+  assert.equal(f.doc.querySelector('#st-lat-body').textContent,'Latest status');
+  assert.equal(f.doc.querySelector('#st-row-body').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#opt-plain').textContent,'发送失败');
+  assert.equal(f.doc.querySelector('#opt-raw').textContent,'Failed · Settings');
+  assert.equal(f.doc.querySelector('[data-testid="session-optimistic-retry"]').textContent,'重试');
+  assert.equal(f.doc.querySelector('[data-testid="session-optimistic-dismiss"]').textContent,'忽略');
+  assert.equal(f.doc.querySelector('#del-plain').textContent,'未送达');
+  assert.equal(f.doc.querySelector('#del-raw').textContent,'Failed: Settings');
+  assert.equal(f.doc.querySelector('[data-testid="session-message-retry"]').textContent,'重试');
+  assert.equal(f.doc.querySelector('[data-testid="agent-remote-session-attachment-tombstone"]').textContent,'附件已移除');
+  assert.equal(f.doc.querySelector('#att-name').textContent,'Settings');
+  assert.equal(f.doc.querySelector('#att-retry').textContent,'· 重试');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-thread-title"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-thread-need-badge"]').textContent,'审批');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-thread-summary"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-thread-last-reply"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-thread-artifact"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-thread-reply-count"]').getAttribute('title'),'5 条消息');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-thread-reply-count"] span').textContent,'5 条消息');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-thread-bookmark"]').getAttribute('aria-label'),'收藏话题');
+  assert.equal(f.doc.querySelector('[data-testid="topic-feed-composer-audience"]').textContent,'Settings 中的所有人可见');
+  assert.equal(f.doc.querySelector('[data-testid="topic-live-match-hints"] > span').textContent,'进行中话题的可能匹配 · 点击直接跳转');
+  assert.equal(f.doc.querySelector('[data-testid="topic-live-match-hint-1"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-checking-label"]').textContent,'正在分析 4 个进行中的话题 · 2 个工作流…');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-create-now"]').textContent,'立即新建话题');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-thought-summary"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-shortlist"] > span').textContent,'发送到：');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-shortlist-item-1"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-strip-match"]').getAttribute('aria-label'),'现有话题匹配');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-match-title"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-match-reason"]').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-confirm-route"]').textContent,'路由到此话题');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-create-instead"]').textContent,'改为新建话题');
+  assert.equal(f.doc.querySelector('#tr-title').textContent,'Settings');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-candidate-1"]').textContent,'路由到此处');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-details-toggle-1"]').textContent,'详情');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-error-message"]').textContent,'无法检查进行中的话题');
+  assert.equal(f.doc.querySelector('[data-testid="topic-route-strip-error-details"]').textContent,'Settings');
+  assert.equal(f.state.errors,0);
+ }finally{f.close();}
+});

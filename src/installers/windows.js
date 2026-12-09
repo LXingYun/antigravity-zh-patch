@@ -8,7 +8,7 @@ import * as win from '../platform/windows.js';
 import { exchangeResources, commit, rollbackResources, pendingTransactions } from '../transaction.js';
 import { adapterFile, selectAdapter } from '../adapters.js';
 
-export const adapter=await readJSON(path.join(root,'data/adapter-2.34.0-win32-x64.json'));
+export const adapter=await readJSON(path.join(root,'data/adapter-2.39.0-win32-x64.json'));
 export const stateDir=win.stateRoot;
 // Deferred discovery lets --app work even when multiple installations exist.
 export const defaultApp=undefined;
@@ -39,7 +39,7 @@ export function createInstaller({stateBase=stateDir}={}) {
     await win.assertPlainTree(p.app);
     const info=win.executableInfo(p.app);
     const adp=selectAdapter(process.platform,process.arch,info.version);
-    if(info.product!==adp.product||info.signature!==adp.signature)throw Error('应用产品或签名状态与已核实的官方分发不符');
+    if(info.product!==adp.product||info.signature!==adp.signature||(adp.signer&&!(info.signer||'').includes(`CN=${adp.signer}`)))throw Error('应用产品或签名状态与已核实的官方分发不符');
     const exe=await fs.readFile(path.join(p.app,'Antigravity.exe'));
     if(win.readPe(exe).machine!==0x8664)throw Error('应用不是 x64');
     if(!equal(win.readFuses(exe),adp.fuses))throw Error('Electron 保护配置与适配版本不符，拒绝修改');
@@ -197,7 +197,7 @@ export function createInstaller({stateBase=stateDir}={}) {
         await win.verifyManifest(p.app,backupData.tree);await win.verifyDistribution(p.app,adp);
         await fs.rm(p.current,{force:true});await commit(tx,journal);committed=true;
       }catch(error){if(!committed&&await exists(journal))await undo(p,tx,journal);throw error;}
-      log('原版资源已恢复；主程序仍为官方分发中的未签名文件。');return status(p.app);
+      log(adp.signature==='Valid'?'原版资源已恢复；主程序保持官方有效签名。':'原版资源已恢复；主程序仍为官方分发中的未签名文件。');return status(p.app);
     });
   }
   return {inspect,status,install,restore};

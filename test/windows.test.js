@@ -74,7 +74,7 @@ test('Windows 安装副本：完整备份、重复安装、未知资源拒绝、
  await win.copyApp(path.dirname(path.dirname(original)),app);
  const before=await win.manifest(app),p=instancePaths(app,state);
  const result=await installer.install(app,{launch:false,log:()=>{}});
- assert.equal(result.installed,true);assert.equal(result.health,null);assert.equal(result.signature,'NotSigned');
+ assert.equal(result.installed,true);assert.equal(result.health,null);assert.equal(result.signature,selectedAdapter.signature);
  const current=await readJSON(p.current),installedHash=await shaFile(p.archive);
  assert.equal((await installer.install(app,{launch:false,log:()=>{}})).asarSha256,installedHash);
  await fs.writeFile(path.join(app,'resources/unknown.js'),'foreign');await assert.rejects(installer.inspect(app),/完整应用校验失败/);await fs.rm(path.join(app,'resources/unknown.js'));

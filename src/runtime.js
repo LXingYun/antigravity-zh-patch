@@ -50,6 +50,41 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
     '[data-testid="voice-picker-name"]',
     '[data-testid="lsp-symbol-hover-card"]', '[data-testid="lsp-reference-item"]', '[data-testid="csv-file-viewer"]',
     '[data-testid="plugins-visibility-option"]', '[data-testid="plugins-nav-show-item"]', '[data-testid="plugin-sidebar-drag-overlay"]',
+    '[data-testid="coordinator-hover-card-title"]', '[data-testid="coordinator-hover-card-description"]', '[data-testid="coordinators-show-item"]',
+    '[data-testid="sidebar-agent-hover-card-title"]', '[data-testid="sidebar-agent-hover-card-description"]',
+    '[data-testid="doc-row-title"]', '[data-testid="running-group-title"]',
+    '[data-testid="plugin-permission-name"]', '[data-testid="plugin-permission-default-row"]', '[data-testid="plugin-grant-card"]',
+    '[data-testid="sidebar-wsl-label"]', '[data-testid="ask-question-entry-readonly"]',
+    '[data-testid="permission-title"]', '[data-testid="permission-trigger-command"]',
+    '[data-testid="agent-message-bubble"]', '[data-testid="teammate-message-bubble"]', '[data-testid="teammate-message-content"]',
+    '[data-testid="session-message-quote-block"]', '[data-testid="session-speaker-label"]',
+    '[data-testid="session-live-thinking-body"]', '[data-testid="session-live-step"]',
+    '[data-testid="session-ref-title"]', '[data-testid="session-ref-snippet"]',
+    '[data-testid="session-ref-hover-messages"]', '[data-testid="session-ref-hover-unavailable"]',
+    '[data-testid="session-reaction-reactor-row"]', '[data-testid="agent-remote-session-search-result"]',
+    '[data-testid="chat-mention-chip"]', '[data-testid="chat-composer-attachment"]', '[data-testid="media-link-preview-strip"]',
+    '[data-testid="sidebar-agents-show-item"]',
+    '[data-testid="chat-credential-card"]', '[data-testid="credential-host-chips"]',
+    '[data-testid="credential-plugin-pill"]', '[data-testid="credential-scope-select"]',
+    '[data-testid="feed-card-body"]', '[data-testid="feed-card-latest-reply"]', '[data-testid="feed-card-now-doing"]',
+    '[data-testid="feed-card-blocker"]', '[data-testid="feed-card-plan"]', '[data-testid="feed-card-gdoc"]',
+    '[data-testid="feed-card-implemented"]', '[data-testid="feed-details-plan-content"]', '[data-testid="feed-details-step-plan"]',
+    '[data-testid="workspace-trust-folder"]', '[data-testid="dynamic-oauth-callback-uri"]', '[data-testid="automation-command-text"]',
+    '[data-testid="browser-site-data-chrome-site"]', '[data-testid="url-security-chrome-profile-select"]', '[data-testid="browser-site-data-chrome-profile-trigger"]',
+    '[data-testid="live-browser-tab"]', '[data-testid="live-browser-tab-address"]', '[data-testid="remote-plugin-contents"]',
+    '[data-testid="session-message-retry-error"]', '[data-testid="computer-confirmation-card"]', '[data-testid="computer-confirmation-agent"]',
+    '[data-testid="computer-live-window-tab"]', '[data-testid="conversation-hover-card-machine-name"]',
+    '[data-testid="permission-workflow-header"]', '[data-testid="image-gen-delight-pill"]',
+    '[data-testid="jetbox-access-blocked-message"]', '[data-testid="sidebar-agent-row-summary"]',
+    '[data-testid="computer-subagent-step"]', '[data-testid="session-status-row"]', '[data-testid="session-status-latest"]',
+    '[data-testid="session-message-timestamp"]', '[data-testid="session-optimistic-status"]', '[data-testid="session-delivery-chip"]',
+    '[data-testid="agent-remote-session-attachment-tile"]', '[data-testid="agent-remote-session-attachment-file"]',
+    '[data-testid="agent-remote-session-attachment-error"]', '[data-testid="agent-remote-session-attachment-loading"]',
+    '[data-testid="topic-feed-thread-title"]', '[data-testid="topic-feed-thread-summary"]',
+    '[data-testid="topic-feed-thread-last-reply"]', '[data-testid="topic-feed-thread-artifact"]', '[data-testid="topic-feed-thread-live"]',
+    '[data-testid="topic-route-match-title"]', '[data-testid="topic-route-match-reason"]', '[data-testid="topic-route-thought-summary"]',
+    '[data-testid="topic-route-error-message"]', '[data-testid="topic-route-strip-error-details"]',
+    '[data-testid="select-plan-row"]', '[data-testid="settings-error-messages-card"]',
     '[data-ag-zh-protect]'
   ].join(',');
   const uiIds = [
@@ -78,13 +113,103 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
     'webview-downloads-clear-all', 'webview-download-agent-badge', 'browser-cert-interstitial',
     'browser-loopback-loading-state', 'browser-loopback-unavailable-state', 'url-security-popover',
     'running-empty', 'running-selection-bar', 'running-confirm-stop',
-    'automation-run-now', 'automation-restart', 'automation-instructions-edit',
-    'automation-settings-edit', 'automation-settings-save', 'automation-settings-cancel',
-    'automation-runs-all', 'schedule-editor-save', 'schedule-editor-reset',
-    'sidecar-detail-run-now', 'project-selector-create-project-trigger', 'ssh-machine-switcher-this-computer',
-    'voice-delete-recordings-modal', 'voice-picker', 'voice-end-button',
-    'voice-call-end', 'home-greeting', 'external-link-confirm-modal',
-    'plugin-source-caution-modal', 'model-selector-effort-header', 'customize-sidebar-modal'
+    'automation-run-now', 'automation-restart', 'automation-instructions-edit', 'automation-settings-edit',
+    'automation-settings-save', 'automation-settings-cancel', 'automation-runs-all',
+    'schedule-editor-save', 'schedule-editor-reset', 'sidecar-detail-run-now',
+    'project-selector-connect-ssh-host', 'project-selector-create-project-trigger', 'ssh-machine-switcher-this-computer',
+    'voice-delete-recordings-modal', 'voice-picker', 'voice-end-button', 'voice-call-end',
+    'home-greeting', 'external-link-confirm-modal', 'plugin-source-caution-modal',
+    'model-selector-effort-header', 'customize-sidebar-modal', 'customize-sidebar-menu',
+    'app-logo-menu', 'app-logo-menu-trigger',
+    'custom-window-controls', 'window-control-minimize', 'window-control-maximize', 'window-control-close',
+    'voice-settings-dictation-languages', 'dictation-languages-popover', 'dictation-languages-pills',
+    'dictation-languages-auto-pill', 'dictation-languages-done', 'dictation-languages-reset', 'dictation-languages-toggle',
+    'new-agent-menu', 'new-agent-personal-option', 'new-agent-team-option',
+    'plugin-permissions-row', 'plugin-permission-revoke-all-modal', 'confirm-revoke-all',
+    'cancel-move-conversation-project', 'confirm-move-conversation-project',
+    'load-older-messages-button', 'load-newer-status',
+    'inline-card-settled-label', 'inline-card-freeform-submit',
+    'plugin-detail-added-badge', 'plugin-theme-apply',
+    'project-selector-new-remote-project', 'project-selector-ssh-host-trigger',
+    'coordinators-more-button', 'titlebar-cloud-icon', 'conversation-resolve-button', 'agent-status-dot',
+    'bottom-sticky-shelves',
+    'app-logo-menu-file-trigger', 'app-logo-menu-file-submenu', 'app-logo-menu-zoom-trigger', 'app-logo-menu-zoom-submenu',
+    'model-quota-panel', 'model-selector-view-usage', 'model-selector-plan-locked-group',
+    'model-selector-plan-locked-header', 'model-selector-upgrade-for-access', 'model-selector-plan-footer', 'model-quota-plan-footer',
+    'settings-search-empty', 'settings-search-results',
+    'agents-hide-non-admin-btn', 'agents-show-all-btn',
+    'composer-connectors-browse', 'composer-connectors-manage',
+    'credential-modal', 'credential-modal-cancel', 'credential-modal-save', 'credential-paste-dotenv-toggle',
+    'credential-dotenv-apply', 'credential-kind-select', 'credential-kind-option-http_secret', 'credential-kind-option-raw_secret',
+    'credential-location-select', 'credential-scope-display', 'raw-secret-warning',
+    'delete-credential-modal', 'credential-delete-cancel', 'credential-delete-confirm', 'credentials-error-banner',
+    'add-network-secret-button', 'add-env-var-button',
+    'aux-pane-floating-composer-comment-badge', 'aux-pane-floating-composer-attachment-badge',
+    'aux-pane-floating-composer-status', 'aux-pane-floating-composer-mic',
+    'agent-remote-session-search', 'agent-remote-session-search-clear', 'agent-remote-session-search-close',
+    'agent-remote-session-search-count', 'agent-remote-session-search-empty', 'agent-remote-session-search-load-more',
+    'agent-remote-session-search-load-older', 'agent-remote-session-search-loading', 'agent-remote-session-search-next',
+    'agent-remote-session-search-older-banner', 'agent-remote-session-search-page-filtered', 'agent-remote-session-search-prev',
+    'agent-remote-session-search-retry', 'chat-composer-attachments-disabled-notice', 'chat-composer-retry',
+    'chat-mention-section-header', 'session-card-retry', 'session-copy-thread-link', 'session-message-fyi-badge',
+    'session-open-trajectory', 'session-reaction-details-toggle', 'session-ref-copy-link', 'session-ref-hover-copy',
+    'session-ref-hover-loading', 'session-ref-hover-open', 'session-ref-open', 'session-ref-toggle-previews',
+    'session-reply-in-thread',
+    'feeds-button', 'feed-caught-up', 'feed-card-comment-on-plan', 'feed-card-completing-bar',
+    'feed-details-comment-on-plan', 'feed-details-expand', 'feed-reply-placeholder', 'feed-reply-send',
+    'cloud-trigger-detail-edit-in-chat', 'remote-automation-chat-card', 'remote-automation-chat-setup',
+    'remote-plugin-configure', 'plugin-controls-note', 'plugin-detail-blocked', 'plugin-detail-controls-note',
+    'overview-panel-overview-toggle',
+    'api-keys-section', 'api-keys-status-badge', 'gemini-api-key-clear-button', 'gemini-api-key-visibility-toggle', 'gemini-api-key-error',
+    'model-selector-api-key-note', 'model-selector-manage-api-key',
+    'models-quota-section', 'banked-resets-section', 'banked-resets-count', 'banked-resets-covered-badge', 'banked-resets-ineligible-note',
+    'banked-reset-confirm-modal', 'banked-reset-confirm-description', 'banked-reset-confirm-button', 'banked-reset-cancel-button',
+    'banked-reset-error', 'banked-reset-offer-hint', 'banked-reset-quota-to-spare-warning', 'banked-reset-success-banner', 'banked-reset-success-banner-dismiss',
+    'context-usage-indicator', 'context-usage-panel',
+    'workspace-trust-modal', 'workspace-trust-confirm-btn', 'workspace-trust-stay-restricted-btn', 'workspace-trust-error',
+    'workspace-trust-restricted-banner', 'workspace-trust-banner-text', 'workspace-trust-banner-trust-btn', 'workspace-trust-banner-error',
+    'folder-trust-control', 'folder-trust-badge', 'folder-trust-btn', 'folder-untrust-btn',
+    'browser-site-data-open-chrome-import', 'browser-site-data-chrome-back', 'browser-site-data-chrome-import-selected',
+    'browser-site-data-chrome-loading', 'browser-site-data-chrome-error', 'browser-site-data-chrome-retry',
+    'browser-site-data-chrome-no-profiles', 'browser-site-data-chrome-empty', 'browser-site-data-chrome-no-match',
+    'url-security-chrome-import', 'url-security-chrome-import-excluded', 'url-security-chrome-import-loading', 'url-security-chrome-import-button',
+    'url-security-chrome-import-success', 'url-security-chrome-import-remote-debugging', 'url-security-chrome-import-copy-debug-url',
+    'url-security-chrome-import-error', 'url-security-chrome-import-no-profiles', 'url-security-chrome-import-empty', 'url-security-chrome-import-outcome-error',
+    'computer-app-policies', 'computer-app-policies-revoke-all', 'computer-app-policies-status', 'computer-app-policies-message',
+    'computer-app-policy-message', 'computer-app-policy-retry', 'computer-stop-all-notice', 'computer-stop-all-notice-manage',
+    'computer-stop-all-notice-dismiss', 'computer-permissions-relaunch-hint',
+    'live-browser-status', 'live-browser-take-control', 'live-browser-done', 'live-browser-session-reset',
+    'live-browser-message', 'live-browser-starting', 'live-browser-tab-held-elsewhere', 'live-browser-control-error',
+    'voice-call-feedback', 'voice-call-feedback-thanks', 'voice-call-feedback-details', 'voice-call-feedback-up',
+    'voice-call-feedback-down', 'voice-call-feedback-skip', 'voice-call-feedback-submit',
+    'chat-composer-mic', 'chat-composer-dictation-finalizing', 'chat-composer-dictation-error', 'chat-composer-dictation-error-dismiss',
+    'archived-chat-banner', 'archived-chat-restore-button',
+    'add-skill-button', 'replace-skill-modal', 'confirm-replace-skill', 'cancel-replace-skill',
+    'upload-all-local-skills-button', 'upload-local-skill-button', 'uploading-skill-row',
+    'skill-location-icons', 'skill-location-local', 'skill-location-remote',
+    'dynamic-oauth-ready-modal', 'dynamic-oauth-done', 'dynamic-oauth-open-link', 'dynamic-oauth-callback-uri-hint', 'dynamic-oauth-copy-callback-uri',
+    'seasonal-touches-setting-row', 'holiday-frost-dismiss-button',
+    'session-message-retry', 'changed-files-show-more', 'remote-new-conversation-hint',
+    'plugins-submenu-error', 'plugins-submenu-retry', 'schedule-editor-conversation-mode-hint', 'network-secret-description',
+    'input-box-notification-card-badge', 'team-agents-section-header', 'new-team-agent-button', 'team-agents-more-button',
+    'mcp-server-fix-with-agent',
+    'computer-live-state-idle', 'computer-live-state-starting', 'computer-live-state-locked', 'computer-live-state-no-preview',
+    'computer-live-state-redacted', 'computer-live-state-minimized', 'computer-live-state-error',
+    'computer-live-reconnect-button', 'computer-live-stop-button', 'computer-subagent-steps-earlier',
+    'conversation-hover-card-machine-offline', 'fork-banner-deleted-parent', 'forked-parent-deleted', 'read-only-conversation-notice',
+    'automation-last-run-starting', 'gemini-api-key-relaunch-button', 'agent-emotes-setting-row', 'instance-selector-show-all',
+    'add-user-mcp-server', 'add-user-mcp-server-form', 'add-user-mcp-server-cancel', 'add-user-mcp-server-submit', 'user-mcp-servers',
+    'select-plan-screen', 'select-plan-empty', 'select-plan-next', 'select-plan-other-billing', 'select-plan-other-options',
+    'onboarding-unified-sign-in', 'onboarding-enterprise-sso-toggle', 'onboarding-sso-submit',
+    'jetbox-access-blocked-screen', 'jetbox-access-blocked-reload-button', 'jetbox-access-blocked-sign-out-button',
+    'new-team-agents-pill', 'new-team-agents-popover', 'new-team-agents-show-all', 'new-team-agents-hide-all',
+    'sidebar-agent-hover-card-backlog', 'sidebar-agents-manage-action',
+    'remote-stream-host-missing', 'remote-stream-take-control-button',
+    'session-status-group-toggle', 'agent-remote-session-attachment-tombstone', 'chat-composer-context-files', 'chat-composer-context-mentions',
+    'topic-feed-composer-audience', 'topic-feed-thread-need-badge', 'topic-live-match-hints',
+    'topic-route-strip-checking', 'topic-route-checking-label', 'topic-route-create-now', 'topic-route-cancel',
+    'topic-route-shortlist', 'topic-route-strip-match', 'topic-route-confirm-route', 'topic-route-create-instead',
+    'topic-route-strip-ambiguous', 'topic-route-retry', 'topic-route-create-fallback', 'topic-route-strip-error-details-toggle'
   ];
   const attributes = ['title', 'aria-label', 'placeholder', 'data-placeholder'];
   const state = { version: '1.0.0', translated: 0, slices: 0, pending: 0, errors: 0, stop };
@@ -137,13 +262,112 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
           ['Models & Usage',dictionary['Models & Usage']].some(t => t && h.textContent.startsWith(t)))) value = '套餐';
     if (key === 'New' && el?.closest('[data-testid="model-selector-panel"]')) value = '新';
     if (key === 'Project' && el?.tagName === 'LABEL' && el.closest('[data-testid="new-sidecar-modal"]')) value = '项目';
+    if (key === 'Environment' && el?.closest('.settings-modal-container')) value = '环境';
+    if (key === 'Type' && el?.closest('[data-testid="credential-modal"]')) value = '类型';
+    if (key === 'Done' && el?.closest('[data-testid="feed"] [role="group"]')) value = '已完成';
+    if (key === 'Free' && el?.closest('[data-testid="context-usage-panel"]')) value = '剩余可用';
+    if (key === 'Status' && el?.closest('[data-testid="session-status-group"]')) value = '状态';
+    if (key === 'Failed' && el?.closest('[data-testid="session-optimistic-status"]')) value = '发送失败';
+    if (key === '...' && el?.closest('[data-testid="uploading-skill-row"]')) value = '…';
+    if (['7 days','14 days'].includes(key) && el?.closest('[data-testid^="customize-auto-resolve"]')) value = key === '7 days' ? '7 天' : '14 天';
     if (key === '.' && el?.closest('.settings-modal-container')) value = '。';
+    if (key === '?' && el?.closest('[data-testid="delete-credential-modal"]')) value = '？';
+    if (value === undefined && key.startsWith('?') && el?.closest('[data-testid="delete-credential-modal"]')) {
+      const m = key.match(/^\?\s*(Deleted (?:secrets|environment variables) cannot be recovered\.)$/);
+      if (m && Object.hasOwn(dictionary, m[1])) value = `？${dictionary[m[1]]}`;
+    }
     if (win.location.pathname === '/history' && el?.closest('.rounded-lg.border.bg-card')) {
       if (key === '(') value = '（';
       if (key === '.') value = '。';
     }
     // Explicit templates preserve numbers; no substring replacement.
     if (value === undefined && /^\d+ agents? running$/.test(key)) value = `${key.split(' ')[0]} 个智能体正在运行`;
+    if (value === undefined && key.startsWith('No settings match “') && el?.closest('[data-testid="settings-search-empty"]')) {
+      const m = key.match(/^No settings match “(.*)”$/);
+      if (m) value = `没有匹配“${m[1]}”的设置`;
+    }
+    if (value === undefined && (key.includes(' › ') || key.endsWith(' (experimental)')) && el?.closest('[data-testid="settings-search-results"]')) {
+      const parts = key.split(' › ');
+      if (parts.length === 2) {
+        const left = parts[0] === 'Environment' ? '环境' : (Object.hasOwn(dictionary, parts[0]) ? dictionary[parts[0]] : null);
+        const right = Object.hasOwn(dictionary, parts[1]) ? dictionary[parts[1]] : null;
+        if (left && right) value = `${left} › ${right}`;
+      } else if (key.endsWith(' (experimental)')) {
+        const base = key.slice(0, -15);
+        if (Object.hasOwn(dictionary, base)) value = `${dictionary[base]}（实验性）`;
+      }
+    }
+    if (value === undefined && (key.includes('% left') || key.includes(' limit') || key.includes('Resets in ') || key.includes('resets in ')) && el?.closest('[data-testid="model-quota-panel"]')) {
+      const units = { s: '秒', m: '分钟', h: '小时', d: '天' };
+      const fmtDur = d => d === '<1m' ? '1 分钟内' : d.replace(/(\d+)([dhms])/g, (_, n, u) => `${n} ${units[u]}`);
+      const fmtLim = l => Object.hasOwn(dictionary, l) ? dictionary[l] : l.replace(/^(\d+)([smhd]) limit$/, (_, n, u) => `${n} ${units[u]}限额`);
+      const pct = key.match(/^(\d+)% left$/);
+      const lim = key.match(/^(\d+)([smhd]) limit$/);
+      const rst = key.match(/^Resets in (<1m|(?:\d+[dhm])(?: \d+[hm])?)$/);
+      const combo = key.match(/^(Daily limit|Weekly limit|\d+[smhd] limit), resets in (<1m|(?:\d+[dhm])(?: \d+[hm])?)$/);
+      if (pct) value = `剩余 ${pct[1]}%`;
+      else if (lim) value = `${lim[1]} ${units[lim[2]]}限额`;
+      else if (rst) value = rst[1] === '<1m' ? '将在 1 分钟内重置' : `将在 ${fmtDur(rst[1])} 后重置`;
+      else if (combo) value = `${fmtLim(combo[1])}，${combo[2] === '<1m' ? '将在 1 分钟内重置' : `将在 ${fmtDur(combo[2])} 后重置`}`;
+    }
+    if (value === undefined && key.startsWith('Hide non-admin (') && el?.closest('[data-testid="agents-hide-non-admin-btn"]')) {
+      const m = key.match(/^Hide non-admin \((\d+)\)$/);
+      if (m) value = `隐藏非管理员（${m[1]}）`;
+    }
+    if (value === undefined && key.startsWith('Show all (') && el?.closest('[data-testid="agents-show-all-btn"]')) {
+      const m = key.match(/^Show all \((\d+) hidden\)$/);
+      if (m) value = `显示全部（已隐藏 ${m[1]} 项）`;
+    }
+    if (value === undefined && key.startsWith('Show in Sidebar (') && el?.closest('[role="menu"]')) {
+      const m = key.match(/^Show in Sidebar \((\d+)\/(\d+)\)$/);
+      if (m) value = `在侧栏中显示（${m[1]}/${m[2]}）`;
+    }
+    if (value === undefined && key.includes('Comment') && el?.closest('[data-testid="aux-pane-floating-composer-comment-badge"]')) {
+      const m = key.match(/^(\d+) Comments?$/);
+      if (m) value = `${m[1]} 条批注`;
+      else if (key === 'Comment' || key === 'Comments') value = '条批注';
+    }
+    if (value === undefined && key.includes('Attached') && el?.closest('[data-testid="aux-pane-floating-composer-attachment-badge"]')) {
+      const m = key.match(/^(\d+) Attached$/);
+      if (m) value = `${m[1]} 个附件`;
+      else if (key === 'Attached') value = '个附件';
+    }
+    if (value === undefined && key.includes(' task') && el?.closest('[data-testid="aux-pane-floating-composer-status"]')) {
+      const m = key.match(/^(\d+) tasks? running$/);
+      if (m) value = `${m[1]} 个任务正在运行`;
+    }
+    if (value === undefined && key.startsWith('No messages matching “') && el?.closest('[data-testid="agent-remote-session-search-empty"]')) {
+      const m = key.match(/^No messages matching “(.*)”( in loaded messages)?\.$/);
+      if (m) value = m[2] ? `已加载消息中未找到匹配“${m[1]}”的内容。` : `未找到匹配“${m[1]}”的消息。`;
+    }
+    if (value === undefined && key.startsWith('Searching ') && el?.closest('[data-testid="agent-remote-session-search-older-banner"]')) {
+      const m = key.match(/^Searching (\d+) loaded messages? — older history available$/);
+      if (m) value = `正在搜索已加载的 ${m[1]} 条消息 — 可加载更早历史`;
+    }
+    if (value === undefined && key.includes('match') && el?.closest('[data-testid="agent-remote-session-search-count"]')) {
+      const m = key.match(/^(\d+)(\+?) match(?:es)?$/);
+      if (m) value = `${m[1]}${m[2]} 条匹配`;
+    }
+    if (value === undefined && (key.startsWith('Show all (') || key.startsWith('Restore ') || key.includes('working quietly')) && el?.closest('[data-testid="feed-caught-up"]')) {
+      const bg = key.match(/^(\d+) agents? (?:is|are) working quietly in the background\. Anything that needs your input will show up here\.$/);
+      const all = key.match(/^Show all \((\d+)\)$/);
+      const rst = key.match(/^Restore (\d+) cleared$/);
+      if (bg) value = `${bg[1]} 个智能体正在后台静默运行。需要你处理的内容会显示在这里。`;
+      else if (all) value = `显示全部（${all[1]}）`;
+      else if (rst) value = `恢复已清除的 ${rst[1]} 项`;
+    }
+    if (value === undefined && key.startsWith('Reset (') && el?.closest('[data-testid="feeds-view"] header')) {
+      const m = key.match(/^Reset \((\d+) cleared\)$/);
+      if (m) value = `重置（已清除 ${m[1]} 项）`;
+    }
+    if (value === undefined && el?.matches('h1.home-greeting-title') && el.closest('[data-testid="home-greeting"]')) {
+      const hey=key.match(/^Hey (.+), what should we build today\?$/);
+      const back=key.match(/^Welcome back, (.+)\. Where should we pick up\?$/);
+      const next=key.match(/^Good to see you, (.+)\. What's next\?$/);
+      if (hey) value=`你好，${hey[1]}，今天想做些什么？`;
+      if (back) value=`欢迎回来，${back[1]}。接下来从哪里继续？`;
+      if (next) value=`很高兴见到你，${next[1]}。接下来做什么？`;
+    }
     if (value === undefined && isSidebarPagination(el)) {
       const count=key.match(/^See all \((\d+)\)$/);
       if (count) value=`查看全部（${count[1]}）`;
@@ -174,6 +398,132 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
       const result=key.match(/^No MCP servers found for "(.*)"$/);
       if (result) value=`未找到与“${result[1]}”匹配的 MCP 服务器`;
     }
+    if (value === undefined && el?.closest('[data-testid="app-logo-menu"]')) {
+      const ver=key.match(/^Version (\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$/);
+      if (ver) value=`版本 ${ver[1]}`;
+    }
+    if (value === undefined && el?.closest('[data-testid="plugin-permission-revoke-all-modal"]')) {
+      const revoke=key.match(/^All (\d+) will be revoked\. The plugin will ask before doing this again\.$/);
+      if (revoke) value=`全部 ${revoke[1]} 项权限将被撤销。此后该插件再次执行相关操作前将先征求你的同意。`;
+    }
+    if (value === undefined && el?.closest('[data-testid="load-older-messages-button"]')) {
+      const older=key.match(/^No messages in last (\d+) steps (—|,) load older$/);
+      if (older) value=older[2]==='—'?`最近 ${older[1]} 步内无消息 — 加载更早消息`:`最近 ${older[1]} 步内无消息，加载更早消息`;
+    }
+    if (value === undefined && (key.endsWith('% used') || key.endsWith(' tokens')) && el?.closest('[data-testid="context-usage-panel"]')) {
+      const pct = key.match(/^(\d+)% used$/);
+      const tok = key.match(/^([0-9.]+[KM]?) of ([0-9.]+[KM]?) tokens$/);
+      if (pct) value = `已使用 ${pct[1]}%`;
+      else if (tok) value = `${tok[1]} / ${tok[2]} tokens`;
+    }
+    if (value === undefined && key.startsWith('Saved Gemini API key ending in ') && el?.closest('[data-testid="api-keys-form"]')) {
+      value = `已保存的 Gemini API 密钥（尾号 ${key.slice(31)}）`;
+    }
+    if (value === undefined && (key.includes('available') || key.includes('banked reset') || key.includes('left') || key.includes('Expires') || key.startsWith(', expires '))) {
+      if (el?.closest('[data-testid="banked-resets-count"]')) {
+        const m = key.match(/^(\d+) available$/);
+        if (m) value = `可用 ${m[1]} 次`;
+      } else if (el?.closest('[data-testid="input-box-notification-card-badge"]')) {
+        const m = key.match(/^(\d+) banked resets? available$/);
+        if (m) value = `可用 ${m[1]} 次重置`;
+      } else if (el?.closest('[data-testid="banked-reset-confirm-modal"]')) {
+        const m = key.match(/^(\d+) banked resets?$/);
+        const exp = key.match(/^, expires (.+)$/);
+        if (m) value = `${m[1]} 次可用重置`;
+        else if (exp) value = `，有效期至 ${exp[1]}`;
+      } else if (el?.closest('[data-testid="banked-resets-section"]')) {
+        const left = key.match(/^(\d+) left$/);
+        const exp = key.match(/^(.+?) · Expires (.+) \((\d+)d left\)$/);
+        if (left) value = `剩余 ${left[1]} 次`;
+        else if (exp) value = `${exp[1]} · 有效期至 ${exp[2]}（剩余 ${exp[3]} 天）`;
+      } else if (key.startsWith('Use banked reset (')) {
+        const m = key.match(/^Use banked reset \((\d+) left\)$/);
+        if (m) value = `使用可用重置（剩余 ${m[1]} 次）`;
+      }
+    }
+    if (value === undefined && key.startsWith('Trust folders in ') && el?.closest('[role="dialog"]')) {
+      const m = key.match(/^Trust folders in (.+)\?$/);
+      if (m) value = m[1] === 'this project' ? '信任此项目中的文件夹？' : `信任 ${m[1]} 中的文件夹？`;
+    }
+    if (value === undefined && (key.startsWith('Import cookies from Chrome (') || key.startsWith('No cookies found for ') || key.startsWith('Could not import cookies for ') || key.startsWith('Imported ')) && el?.closest('[data-testid="url-security-chrome-import"]')) {
+      const btn = key.match(/^Import cookies from Chrome \(([^)]+)\)$/);
+      const empty = key.match(/^No cookies found for ([^ ]+) in Chrome\.$/);
+      const err = key.match(/^Could not import cookies for ([^ ]+)\.$/);
+      const ok = key.match(/^Imported (\d+) cookies? from (.+) and reloaded ([^ ]+)\.$/);
+      if (btn) value = `从 Chrome 导入 Cookie（${btn[1]}）`;
+      else if (empty) value = `在 Chrome 中未找到 ${empty[1]} 的 Cookie。`;
+      else if (err) value = `无法导入 ${err[1]} 的 Cookie。`;
+      else if (ok) value = `已从 ${ok[2]} 导入 ${ok[1]} 个 Cookie 并重新加载 ${ok[3]}。`;
+    }
+    if (value === undefined && key.startsWith('No sites match “') && el?.closest('[data-testid="browser-site-data-chrome-no-match"],[data-testid="browser-site-data-no-match"]')) {
+      const m = key.match(/^No sites match “(.*)”\.$/);
+      if (m) value = `没有匹配“${m[1]}”的站点。`;
+    }
+    if (value === undefined && key.startsWith('Stopped ') && el?.closest('[data-testid="computer-stop-all-notice"]')) {
+      const m = key.match(/^Stopped (\d+) agents? · Always-allowed apps unchanged$/);
+      if (m) value = `已停止 ${m[1]} 个智能体 · 始终允许的应用设置未变`;
+    }
+    if (value === undefined && key.startsWith('Upload all local (') && el?.closest('[data-testid="upload-all-local-skills-button"]')) {
+      const m = key.match(/^Upload all local \((\d+)\)$/);
+      if (m) value = `上传全部本地技能（${m[1]}）`;
+    }
+    if (value === undefined && key.startsWith('Show ') && el?.closest('[data-testid="changed-files-show-more"]')) {
+      const m = key.match(/^Show ([\d,]+) more(?: \(([\d,]+) remaining\))?$/);
+      if (m) value = m[2] ? `再显示 ${m[1]} 项（剩余 ${m[2]} 项）` : `再显示 ${m[1]} 项`;
+    }
+    if (value === undefined && key.endsWith(' customizations failed to load')) {
+      const m = key.match(/^(\d+) customizations failed to load$/);
+      if (m) value = `有 ${m[1]} 项自定义内容加载失败`;
+    }
+    if (value === undefined && key.endsWith(' is minimized') && el?.closest('[data-testid="computer-live-state-minimized"]')) {
+      const m = key.match(/^(.+) is minimized$/);
+      if (m) value = `${m[1]} 已最小化`;
+    }
+    if (value === undefined && key.startsWith('Show ') && el?.closest('[data-testid="computer-subagent-steps-earlier"]')) {
+      const m = key.match(/^Show (\d+) earlier steps$/);
+      if (m) value = `显示较早的 ${m[1]} 个步骤`;
+    }
+    if (value === undefined && key.endsWith(' new') && el?.closest('[data-testid="new-team-agents-pill"]')) {
+      const m = key.match(/^(\d+) new$/);
+      if (m) value = `${m[1]} 个新增`;
+    }
+    if (value === undefined && (key.endsWith(' new team agents available') || key.startsWith('Show all (')) && el?.closest('[data-testid="new-team-agents-popover"],[data-testid="instance-selector-show-all"]')) {
+      const avail = key.match(/^(\d+) new team agents available$/);
+      const all = key.match(/^Show all \((\d+)\)$/);
+      if (avail) value = `有 ${avail[1]} 个新的团队智能体可用`;
+      else if (all) value = `显示全部（${all[1]}）`;
+    }
+    if (value === undefined && key.startsWith('Automation backlog (') && el?.closest('[data-testid="sidebar-agent-hover-card-backlog"]')) {
+      const m = key.match(/^Automation backlog \((.+)\)$/);
+      if (m) value = `自动化任务积压（${m[1]}）`;
+    }
+    if (value === undefined && (key.endsWith(' status updates') || key.endsWith(' earlier updates')) && el?.closest('[data-testid="session-status-group-toggle"]')) {
+      const st = key.match(/^(\d+) status updates$/);
+      const ear = key.match(/^(\d+) earlier updates$/);
+      if (st) value = `${st[1]} 条状态更新`;
+      else if (ear) value = `${ear[1]} 条较早更新`;
+    }
+    if (value === undefined && key.endsWith('...') && el?.closest('[data-testid="topic-route-checking-label"]')) {
+      let m;
+      if ((m = key.match(/^Loading (\d+) open threads? and recent activity\.\.\.$/))) value = `正在加载 ${m[1]} 个进行中的话题和近期动态…`;
+      else if ((m = key.match(/^Checking (\d+) open threads?\.\.\.$/))) value = `正在检查 ${m[1]} 个进行中的话题…`;
+      else if ((m = key.match(/^Reading recent messages in (\d+) candidate threads?\.\.\.$/))) value = `正在读取 ${m[1]} 个候选话题的近期消息…`;
+      else if ((m = key.match(/^Ranking (\d+) candidate threads?\.\.\.$/))) value = `正在排序 ${m[1]} 个候选话题…`;
+      else if ((m = key.match(/^Analyzing (\d+) open threads?(?: · (\d+) workstreams?)?\.\.\.$/))) value = m[2] ? `正在分析 ${m[1]} 个进行中的话题 · ${m[2]} 个工作流…` : `正在分析 ${m[1]} 个进行中的话题…`;
+      else if ((m = key.match(/^Analyzing (\d+) workstreams?\.\.\.$/))) value = `正在分析 ${m[1]} 个工作流…`;
+    }
+    if (value === undefined && key.startsWith('Everyone in ') && key.endsWith(' sees this') && el?.closest('[data-testid="topic-feed-composer-audience"]')) {
+      const m = key.match(/^Everyone in (.+) sees this$/);
+      if (m) value = `${m[1]} 中的所有人可见`;
+    }
+    if (value === undefined && key.endsWith(' messages') && el?.closest('[data-testid="topic-feed-thread-reply-count"]')) {
+      const m = key.match(/^(\d+) messages$/);
+      if (m) value = `${m[1]} 条消息`;
+    }
+    if (value === undefined && (key.endsWith(' · Connected') || key.endsWith(' · Expired') || key.endsWith(' · Not signed in')) && el?.closest('[data-testid^="user-mcp-server-"]')) {
+      const m = key.match(/^(.+) (· (?:Connected|Expired|Not signed in))$/);
+      if (m && Object.hasOwn(dictionary, m[2])) value = `${m[1]} ${dictionary[m[2]]}`;
+    }
     if (value === undefined || value === key) return text;
     return text.slice(0, text.indexOf(key)) + value + text.slice(text.indexOf(key) + key.length);
   }
@@ -181,8 +531,7 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
   const deniedIds = new Set([...deny.matchAll(/\[data-testid="([^"]+)"\]/g)].map(m=>m[1]));
   const uiIdSet = new Set(uiIds);
   const roles = new Set(['dialog','alertdialog','menu','menuitem','menuitemradio','option','tooltip','alert']);
-  const settingsNav = new Set(['General','App','Application','Appearance','Notifications','Models','Customizations','Browser','Conversations','Shortcuts','Developer','Running','Jetski Chat','Provide Feedback','Projects','Workspaces','Agents','Environments',
-    'Give Feedback']);
+  const settingsNav = new Set(['General','App','Application','Appearance','Notifications','Models','Customizations','Browser','Conversations','Shortcuts','Developer','Running','Credentials','Jetski Chat','Provide Feedback','Give Feedback','Projects','Workspaces','Agents','Environments','AgentAccess','Permissions']);
   const userNavSections = new Set(['Projects','Workspaces','项目','工作区']);
   function isSettingsUserItem(el, id) {
     if (!id.startsWith('settings-nav-item-')) return false;
@@ -195,7 +544,13 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
   const mixedIds = new Set(['model-selector-trigger','project-selector-trigger',
     'project-customizations-content','workspace-customizations-view','customization-card','sidecar-row',
     'voice-settings-name','voice-settings-mic','branch-pill-trigger','location-selector-trigger',
-    'browser-site-data-site', 'location-local', 'location-cloud']);
+    'browser-site-data-site','location-local','location-cloud',
+    'credential-scope-select','browser-site-data-chrome-site','url-security-chrome-profile-select',
+    'browser-site-data-chrome-profile-trigger','remote-plugin-contents',
+    'computer-confirmation-card','computer-confirmation-agent',
+    'session-status-latest','session-optimistic-status','session-delivery-chip',
+    'agent-remote-session-attachment-error','topic-route-error-message',
+    'select-plan-row','settings-error-messages-card']);
   const voiceNames = new Set(['Fola','Arlo','Cleo','Finn','Gero','Lora','Neno','Olin','Tari']);
   // Audited built-in command labels; custom/unknown command names are left alone.
   const shortcutCommands = new Set(['Accept Step','Reject Step','Toggle Model Selector','Start Voice Recording','Stop Voice Recording',
@@ -228,12 +583,49 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
     'New Conversation in Workspace','Archive conversation','Pin conversation','Unpin conversation','More options','More actions',
     'Start Voice mode','End Voice mode','Start Live Chat','End Live chat','Previous voice','Next voice','Voice volume',
     'Background color picker','Foreground color picker','Accent color picker',
-    'Sort and filter conversations', 'Previous card', 'Next card', 'Announcements and tips', 'Record voice memo', 'Stop recording', 'Hidden hosts', 'Choose icon and color', 'Voice speed',
-    'Customize Sidebar','Filter and Sort','Plugins Options','Show or Hide Plugins','Filter plugins','Clear category','Pinned Actions']);
+    'Sort and filter conversations','Previous card','Next card','Announcements and tips','Record voice memo','Stop recording','Hidden hosts','Choose icon and color','Voice speed',
+    'Customize Sidebar','Filter and Sort','Plugins Options','Show or Hide Plugins','Filter plugins','Clear category','Pinned Actions',
+    'Application Menu','Cloud conversation','Continue as a new conversation','Coordinators Options','New agent',
+    'Return to Inbox','Resolve conversation','Inbox Mode','Working Section','Show Automations','Show Plugins',
+    'Orchestrator model selection','Selected dictation languages','Available dictation languages','Dictation language options','Toggle language list',
+    'Search languages to add (e.g. English, Spanish, 中文, yue)...','Search Repositories…','Type your own answer',
+    'Self-watch target presets','Search identities','Search by name or username',
+    'Auto-Resolve','Clone from Remote','Clone from This Computer','Failed to send queued message','GitHub Repositories','Plugin permissions','Subtitle',
+    'Locked while grouped by Status',
+    'Search settings','Settings search results','Agents Options','Filter agents','Filter agents…','Search by name or identity…',
+    'Filter feed','Close details','Collapse panel','Expand panel','Resize details panel','Send reply',
+    'Close search','Close search (Esc)','Previous match','Next match','Previous (older) match (Shift+Enter)','Next (newer) match (Enter)',
+    'Search messages in this chat','Search messages…','Search results','Hide matching messages list','Show matching messages list',
+    'Copy thread link','Thread link copied','Copied thread link','Open conversation','Open linked conversation',
+    'Add reaction','Mention suggestions','Conversation input','Paste .env entries',
+    'Enter value (hidden after saving; multiline supported)','Paste secret key (hidden after saving)',
+    'e.g. App Environment','e.g. Service API Key','Enter value',
+    'Record Audio','Maximize Pane','Restore Pane','View Branches','Set up remote automation in chat',
+    'Sent as a quiet FYI (delivered on next turn without waking agent)',
+    'Reply, or approve with changes…','Steer while it works…','Ask for a follow-up…','Pick this back up…',
+    'File','Zoom',
+    'Gemini API key','Enter API key','Hide API key','Show API key','Delete key','Untrusted folders',
+    'Select Chrome profile','Sites in Chrome','Sites with cookies','Search Chrome sites','Search sites',
+    'Copy Chrome remote debugging link','Copied Chrome remote debugging link',
+    'Layout','Browser agents','Good voice call','Bad voice call','Additional voice call feedback',
+    'What did you like about this call? (optional)','Tell us anything else here (optional)','Dismiss voice dictation error',
+    'Add Skill','Available Locally','Available in Remote','Copy OAuth redirect URI',
+    'Ask the agent to diagnose and fix this server','Sign-in required','Ready','Pending','Error','Disabled','Connections',
+    'Hide Seasonal Touches','Queued for delivery to the agent','Delivered to agent','Message delivery failed',
+    'Dismiss conversation open elsewhere warning','Personal Agents Options','Team Agents Options',
+    'New personal agent','New team agent','Open Workspaces','Open Projects',
+    'Computer windows','Computer steps','Snooze conversation','Wake now','Close new agents popover',
+    'Unread mention','Automation backlog','Streamed browser viewport','Copy error messages',
+    'Sending message','Sending…','Waiting for agent','Add MCP server','Available plans','Other plan options',
+    'Continue with Google','Existing thread match','Choose matching thread','Cancel routing','Cancel routing check',
+    'Dismiss matching open threads','Dismiss routing error','Start a new thread','Start a new thread…','Start thread',
+    'Bookmark thread','Remove bookmark','Dismiss attachment error','Search settings...',
+    'Open side-by-side view','Close split view and go to forked conversation',
+    'Show fewer linked artifacts','Fold linked items','Type a message or attach a file to send']);
   const historyText = new Set(['This page is going away soon','Search conversations with',
     'in the top left.','View archived in the sidebar','menu)']);
   const emptyConversations = new Set(['No conversations yet','No conversations found',
-    'No pinned conversations','Drop to add to group']);
+    'No pinned conversations','Drop to add to group','All caught up']);
   const customizationText = new Set(['No custom agents yet.','No skills or rules yet.',
     'No skills or rules match this filter.','No MCP servers yet. Use Add to browse the store.',
     'Loading available plugins...','Loading installed plugins...','Loading workspace customizations...',
@@ -274,16 +666,85 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
         el.closest('[data-testid="workspace-customizations-view"]')) return true;
     // 2.25.0 model notices are separate rounded badges, never the model name span.
     if (['Notice','New','Leaving Soon','Leaving soon','Unavailable'].includes(key) &&
-        el.closest('[data-testid="model-selector-item"]') && el.closest('div.bg-secondary.rounded-full')) return true;
+        el.closest('[data-testid="model-selector-item"],[data-testid="model-selector-effort-group-row"]') && el.closest('div.bg-secondary.rounded-full')) return true;
     if (['Built In','Global','Workspace'].includes(key) && el.matches('span[aria-label].rounded-full.font-normal')) return true;
     if (key === 'Global' && el.matches('span.rounded.shrink-0.text-blue-400') &&
         el.closest('[data-testid="workspace-customizations-view"]')) return true;
+    // Collapsed floating composer displays user draft at opacity-90; only empty placeholder has opacity-60.
+    if (key === 'Ask anything' && el.classList.contains('opacity-60') &&
+        el.closest('[data-testid="aux-pane-floating-composer-trigger"]')) return true;
+    if ((el.getAttribute('data-testid') === 'credential-auth-pill' ||
+         (key === 'Global' && el.getAttribute('data-testid') === 'settings-row-badge') ||
+         ['Replace','Configure','Delete'].includes(key)) &&
+        el.closest('[data-testid^="credential-row-"]')) {
+      if (el.getAttribute('data-testid') === 'credential-auth-pill') return true;
+      if (key === 'Global' && el.getAttribute('data-testid') === 'settings-row-badge') return true;
+      if (['Replace','Configure','Delete'].includes(key) &&
+          el.closest('[data-testid^="credential-rotate-"],[data-testid^="credential-delete-"]')) return true;
+    }
+    if (key === 'Global (all projects)' && el.closest('[data-testid="credential-scope-select"]')) return true;
+    if (['All','Needs you','Working','Unread','Done'].includes(key) && el.tagName === 'SPAN' &&
+        el.closest('[data-testid="feed"] [role="group"]')) return true;
+    if (['Open conversation','Open parent'].includes(key) && el.closest('[data-testid="feed-details"] header button')) return true;
+    if (el.tagName === 'BUTTON' && el.firstChild?.nodeType === 3 &&
+        el.firstChild.nodeValue?.trimStart().startsWith('Reset (') &&
+        el.closest('[data-testid="feeds-view"] header') &&
+        Array.from(el.childNodes).every(n => n.nodeType === 3)) {
+      const joined = Array.from(el.childNodes).map(n => { const o = originals.get(n); return o && n.nodeValue === o.translated ? o.source : n.nodeValue; }).join('').trim();
+      if (/^Reset \(\d+ cleared\)$/.test(joined)) return true;
+    }
+    if (['Signed in in Chrome','Signed in here · Available in Chrome','Sign in directly on Google.','Import','Update'].includes(key) &&
+        el.closest('[data-testid="browser-site-data-chrome-site"]')) return true;
+    if (key === 'Select Chrome profile' &&
+        el.closest('[data-testid="url-security-chrome-profile-select"],[data-testid="browser-site-data-chrome-profile-trigger"]')) return true;
+    if (['Skills','MCP servers'].includes(key) && el.closest('[data-testid="remote-plugin-contents"] button, [data-testid="remote-plugin-contents"] h3')) return true;
+    if (el.closest('[data-testid="computer-confirmation-card"]')) {
+      if (el.closest('[data-testid="computer-confirmation-approve"],[data-testid="computer-confirmation-take-over"],[data-testid="computer-confirmation-deny"],[data-testid="computer-confirmation-message"]')) return true;
+      if (key === "Agent's description (not verified)" && el.classList.contains('font-medium') && el.parentElement?.getAttribute('data-testid') === 'computer-confirmation-agent') return true;
+      if (!el.closest('[data-testid="computer-confirmation-agent"]')) {
+        if (el.matches('span.shrink-0.text-secondary-foreground') && Array.from(el.childNodes).every(n => n.nodeType === 3)) {
+          const joined = Array.from(el.childNodes).map(n => { const o = originals.get(n); return o && n.nodeValue === o.translated ? o.source : n.nodeValue; }).join('').trim();
+          if (['Action:','App:','Window:','Element:','Text to type:','Text to send:','To:','Site:'].includes(joined)) return true;
+        }
+        if (!el.classList.contains('break-words') && ['Confirm before the agent continues','Loading what the agent wants to do…','This request is no longer available.','A sensitive action is waiting.','Approve isn’t available: type this yourself.','Approve isn’t available for this action.','Approve isn’t available: there is no screenshot of the target.','Verified'].includes(key)) return true;
+      }
+    }
+    if (key === 'Latest status' && el.tagName === 'SPAN' && !el.closest('.break-words') && el.closest('[data-testid="session-status-latest"]')) return true;
+    if (el.closest('[data-testid="session-optimistic-status"]')) {
+      if (key === 'Failed' && el.tagName === 'SPAN') return true;
+      if (el.closest('[data-testid="session-optimistic-retry"],[data-testid="session-optimistic-dismiss"]')) return true;
+    }
+    if (el.closest('[data-testid="session-delivery-chip"]')) {
+      if (['Queued','Delivered','Failed','Not delivered'].includes(key) && el.tagName === 'SPAN') return true;
+      if (el.closest('[data-testid="session-message-retry"]')) return true;
+    }
+    if (key === '· Retry' && el.classList.contains('text-muted-foreground') && el.closest('[data-testid="agent-remote-session-attachment-error"]')) return true;
+    if (['Could not check open threads','Could not create thread','Could not send to selected thread'].includes(key) && el.closest('[data-testid="topic-route-error-message"]')) return true;
+    if (['Limited usage at no cost','Limited usage, billed through Google One','Higher usage limits','Higher usage limits, billed through Google One'].includes(key) && el.closest('[data-testid="select-plan-row"]')) return true;
+    if (key === 'Failed to parse settings. Fix and restart.' && el.closest('[data-testid="settings-error-messages-card"]')) return true;
+    if (el.closest('[data-testid^="user-mcp-server-"]') && !el.closest('[data-testid="add-user-mcp-server-form"]')) {
+      if (['Sign in','Reconnect','Connecting...','Remove'].includes(key) && el.closest('button')) return true;
+      if (el.classList.contains('text-muted-foreground') && Array.from(el.childNodes).every(n => n.nodeType === 3)) {
+        const joined = Array.from(el.childNodes).map(n => { const o = originals.get(n); return o && n.nodeValue === o.translated ? o.source : n.nodeValue; }).join('').trim();
+        if (/ · (?:Connected|Expired|Not signed in)$/.test(joined)) return true;
+      }
+    }
+    if (el.closest('[data-testid^="new-team-agent-row-"]')) {
+      if (key === 'Member' && el.matches('span.rounded-full')) return true;
+      if (el.closest('[data-testid^="new-team-agent-show-"],[data-testid^="new-team-agent-hide-"]')) return true;
+    }
+    if (el.closest('[data-testid^="topic-route-row-"]') && el.closest('[data-testid^="topic-route-candidate-"],[data-testid^="topic-route-details-toggle-"]')) return true;
+    if (el.closest('[data-testid="topic-feed-thread-reply-count"]') && el.matches('span[data-find-ignore="true"]')) return true;
     return false;
   }
   function chromeAttribute(el, attr, source) {
     if (!['aria-label','title','placeholder'].includes(attr)) return source;
     const id = el.getAttribute('data-testid');
     if (attr === 'aria-label') {
+      if (id === 'aux-pane-floating-composer-status' && source.endsWith(' — restore split view')) {
+        const base = source.slice(0, -21);
+        return `${translate(base, el)} — 恢复分栏视图`;
+      }
       if (id === 'customize-group-by' || id === 'customize-idle-limit') {
         const group = id === 'customize-group-by';
         const label = group ? 'Group By' : 'Idle Conversations';
@@ -334,11 +795,50 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
         const env = source.slice(20, -1);
         return '切换环境（' + (dictionary[env] || env) + '）';
       }
+      if (id === 'context-usage-indicator' && source.startsWith('Context window ')) {
+        const pct = source.match(/^Context window (\d+)% full$/);
+        const comp = source.match(/^Context window about (\d+)% full, compacted since the last response$/);
+        if (pct) return `上下文窗口已使用 ${pct[1]}%`;
+        if (comp) return `上下文窗口约已使用 ${comp[1]}%（自上次回复以来已压缩）`;
+      }
+      if (source.endsWith('% of the context window used') && el.closest('[data-testid="context-usage-panel"]')) {
+        const m = source.match(/^(\d+)% of the context window used$/);
+        if (m) return `已使用 ${m[1]}% 的上下文窗口`;
+      }
+      if (id === 'folder-trust-btn' && source.startsWith('Trust ')) return '信任 ' + source.slice(6);
+      if (id === 'folder-untrust-btn' && source.startsWith('Untrust ')) return '取消信任 ' + source.slice(8);
+      if (id === 'upload-local-skill-button' && source.startsWith('Upload ') && source.endsWith(' to Remote')) return `将 ${source.slice(7, -10)} 上传到远程`;
+      if (id === 'mcp-server-fix-with-agent' && source.startsWith('Fix with Agent: ')) return '让智能体修复：' + source.slice(16);
+      if (id === 'new-team-agents-pill' && source.endsWith(' available')) {
+        const m = source.match(/^(\d+) new agents? available$/);
+        if (m) return `有 ${m[1]} 个新智能体可用`;
+      }
+      if (id === 'new-team-agents-popover' && source.endsWith(' available')) {
+        const m = source.match(/^(\d+) new team agents? available$/);
+        if (m) return `有 ${m[1]} 个新的团队智能体可用`;
+      }
+      if (id === 'session-status-group-toggle' && (source.startsWith('Collapse ') || source.startsWith('Expand '))) {
+        const m = source.match(/^(Collapse|Expand) (\d+) (status updates|earlier updates?)$/);
+        if (m) return `${m[1] === 'Collapse' ? '折叠' : '展开'} ${m[2]} 条${m[3] === 'status updates' ? '状态更新' : '较早更新'}`;
+      }
+    }
+    if (attr === 'title') {
+      if (id === 'new-team-agents-pill' && source.endsWith(' available')) {
+        const m = source.match(/^(\d+) new agents? available$/);
+        if (m) return `有 ${m[1]} 个新智能体可用`;
+      }
+      if (id === 'topic-feed-thread-reply-count' && source.endsWith(' messages')) {
+        const m = source.match(/^(\d+) messages$/);
+        if (m) return `${m[1]} 条消息`;
+      }
+      if (id === 'topic-feed-thread-reply-count' && source === '1 message') return '1 条消息';
     }
     if (chromeAttributes.has(source) ||
         (el.matches('input,textarea') && (['inline-permission-deny-note','customizations-search','new-sidecar-name','new-sidecar-prompt','fastpick-input','branch-search','file-tree-filter-input',
-           'project-selector-this-machine-search','project-selector-cloud-search','project-selector-ssh-host-search',
-           'ssh-connect-host-input','coordinator-name-input','coordinator-goal-input','coordinator-settings-name'].includes(id) || el.closest('[data-testid="sidecars-view"],[data-testid="new-sidecar-modal"],[data-testid="add-mcp-screen"],[data-testid="browser-site-data-dialog"]'))) ||
+           'project-selector-this-machine-search','project-selector-cloud-search','project-selector-ssh-host-search','project-selector-github-repos-search',
+           'ssh-connect-host-input','coordinator-name-input','coordinator-goal-input','coordinator-settings-name',
+           'dictation-languages-search-input','inline-card-freeform-input','settings-search-input','agents-visibility-search',
+           'agent-remote-session-search-input','gemini-api-key-input','voice-call-feedback-text','topic-feed-composer-input'].includes(id) || el.closest('[data-testid="sidecars-view"],[data-testid="new-sidecar-modal"],[data-testid="add-mcp-screen"],[data-testid="browser-site-data-dialog"],[data-testid="credential-modal"],[data-testid="feed-reply"]'))) ||
         (el.matches('span[aria-label].rounded-full.font-normal') && ['Built In','Global','Workspace'].includes(source))) return translate(source,el);
     return source;
   }
@@ -351,19 +851,33 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
     const customEnvironment = id.startsWith('location-cloud-') && el.hasAttribute('data-env-id');
     const staticNoProject = id === 'project-selector-trigger' && !el.querySelector('[data-project-icon]') && ['Select project, current: No Project','选择项目，当前：无项目'].includes(el.getAttribute('aria-label'));
     const userNavBlocked = isSettingsUserItem(el, id);
+    const isCredentialRow = id.startsWith('credential-row-');
+    const isUserMcpRow = id.startsWith('user-mcp-server-') && !['user-mcp-server-name','user-mcp-server-url','user-mcp-server-auth-oauth','user-mcp-server-auth-none'].includes(id);
+    const isNewTeamAgentRow = id.startsWith('new-team-agent-row-');
+    const isTopicRouteRow = id.startsWith('topic-route-row-');
+    const dynamicHardBlocked =
+      (id.startsWith('credential-scope-option-') && id !== 'credential-scope-option-__global__') ||
+      id.startsWith('chat-mention-option-') ||
+      id.startsWith('topic-live-match-hint-') ||
+      id.startsWith('topic-route-shortlist-item-') ||
+      id.startsWith('instance-selector-item-') ||
+      (el.tagName === 'STRONG' && Boolean(el.closest('[data-testid="delete-credential-modal"],[data-testid="replace-skill-modal"],[data-testid="uploading-skill-row"]'))) ||
+      (el.tagName === 'H2' && Boolean(el.closest('[data-testid="feed-details"]'))) ||
+      (el.classList.contains('truncate') && Boolean(el.closest('[data-testid="computer-app-policies"]')));
     const ownBlock = customEnvironment || isVoiceMicList(el) || deniedTags.has(el.tagName) || (deniedIds.has(id) && !staticNoProject) ||
       ['data-cascade-id','data-project-name','data-project-label','data-model-base','data-model-label','data-ssh-host','data-ag-zh-protect'].some(a=>el.hasAttribute(a)) ||
       (el.hasAttribute('contenteditable') && el.getAttribute('contenteditable') !== 'false') ||
       el.classList.contains('monaco-editor') || el.classList.contains('xterm') ||
-      userNavBlocked;
+      userNavBlocked || isCredentialRow || isUserMcpRow || isNewTeamAgentRow || isTopicRouteRow || dynamicHardBlocked;
     const result = { blocked: parent.blocked || ownBlock,
       hardBlocked: parent.hardBlocked || customEnvironment || deniedTags.has(el.tagName) ||
         (deniedIds.has(id) && !mixedIds.has(id)) ||
-        ['data-cascade-id','data-project-name','data-project-label','data-model-base','data-ssh-host','data-ag-zh-protect'].some(a=>el.hasAttribute(a)) ||
+        ['data-cascade-id','data-project-name','data-project-label','data-ssh-host','data-ag-zh-protect'].some(a=>el.hasAttribute(a)) ||
+        (el.hasAttribute('data-model-base') && id !== 'model-selector-effort-group-row') ||
         (el.hasAttribute('data-model-label') && id !== 'model-selector-item') ||
         (el.hasAttribute('contenteditable') && el.getAttribute('contenteditable') !== 'false') ||
         el.classList.contains('monaco-editor') || el.classList.contains('xterm') ||
-        userNavBlocked,
+        userNavBlocked || dynamicHardBlocked,
       allowed: parent.allowed || staticNoProject || uiIdSet.has(id) || roles.has(el.getAttribute('role')) ||
         el.classList.contains('settings-modal-container') || ['H1','H2','H3'].includes(el.tagName) ||
         (el.tagName === 'A' && (el.getAttribute('href') || '').startsWith('/customizations')) };
@@ -423,8 +937,8 @@ export function startTranslator(win, dictionary, expectedOrigin, onReady = () =>
       // Inputs' values are never touched. Only named chrome inputs get translated placeholders.
       const chromeInput = el.matches('input,textarea,[contenteditable]') &&
         !parentScope.hardBlocked &&
-        (el.closest('.settings-modal-container, [data-testid="agent-input-box"]') ||
-         el.matches('[data-testid="history-search-input"], [data-testid="project-selector-search"], [data-testid="project-selector-cloud-search"], [data-testid="project-selector-ssh-host-search"], [data-testid="branch-search"], [data-testid="file-tree-filter-input"]'));
+        (el.closest('.settings-modal-container, [data-testid="agent-input-box"], [data-testid="credential-modal"], [data-testid="feed-reply"]') ||
+         el.matches('[data-testid="history-search-input"], [data-testid="project-selector-search"], [data-testid="project-selector-cloud-search"], [data-testid="project-selector-ssh-host-search"], [data-testid="project-selector-github-repos-search"], [data-testid="dictation-languages-search-input"], [data-testid="inline-card-freeform-input"], [data-testid="branch-search"], [data-testid="file-tree-filter-input"], [data-testid="settings-search-input"], [data-testid="agents-visibility-search"], [data-testid="agent-remote-session-search-input"], [data-testid="gemini-api-key-input"], [data-testid="voice-call-feedback-text"], [data-testid="topic-feed-composer-input"]'));
       if ((!protectedNode && classification.allowed) || chromeInput) {
         for (const attr of attributes) {
           const source = el.getAttribute(attr);
